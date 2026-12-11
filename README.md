@@ -2,7 +2,7 @@
 
 **[포트폴리오 열기 → jaesoon546.github.io/ParkJaesoon_Portfolio](https://jaesoon546.github.io/ParkJaesoon_Portfolio/)** (원본: [index.html](index.html))
 
-경력, 팀·개인 프로젝트, 기술, 학습노트를 한 페이지에 정리했어요. [R 학습노트](https://jaesoon546.github.io/R/) · [Python 학습노트](https://jaesoon546.github.io/Python_MLDL/)와 같은 디자인 규칙을 써요.
+소개, 경력·학력, 연구·수상, 프로젝트, 기술, 학습노트를 한 페이지에 정리했어요. [R 학습노트](https://jaesoon546.github.io/R/) · [Python 학습노트](https://jaesoon546.github.io/Python_MLDL/)와 같은 디자인 규칙을 써요.
 
 | 프로젝트 | 저장소 |
 |---|---|

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>박재순 포트폴리오</title>
-<meta name="description" content="바이오메디컬 데이터 분석 포트폴리오 — 경력, 팀·개인 프로젝트, 기술, 학습노트">
+<meta name="description" content="박재순 — AI 모델링 · 의료 데이터 · 서버/DB 포트폴리오: 경력, 연구·수상, 프로젝트, 기술">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -96,6 +96,24 @@ td .dot.o{background:transparent;border:1.5px solid var(--col)}
 .panel h3{font-size:19px}
 footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
 @media(max-width:600px){table{font-size:14px}th,td{padding:7px 6px}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.chips li{font-size:14px;padding:4px 11px;border-radius:999px;border:1px solid var(--row);color:var(--row)}
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{border-top:1px solid var(--rule);padding:16px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 18px}
+@media(max-width:640px){.pubs li{grid-template-columns:minmax(0,1fr)}}
+.pubs .when{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.pubs .t{font-weight:700;margin:0 0 .2em}
+.pubs .v{font-size:14.5px;color:var(--mute);margin:0 0 .4em}
+.pubs .r{margin:0;font-size:15.5px}
+.award{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--row);color:#fff;margin-left:6px;vertical-align:2px}
+.award.b{background:var(--mute)}
+.num{color:var(--row);font-weight:700;font-variant-numeric:tabular-nums}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sk{grid-template-columns:minmax(0,1fr)}}
+.sk .panel h3{font-size:17px;margin:0 0 .5em}
+.sk .panel p{font-size:14.5px;color:var(--mute);margin:.5em 0 0}
+.sk .tags{margin:0}
 </style>
 </head>
 <body>
@@ -103,82 +121,137 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <header class="band" style="border-top:0">
 <div class="wrap hero">
 <div>
-<p class="kicker">PORTFOLIO · 바이오메디컬 데이터 분석</p>
+<p class="kicker">PORTFOLIO · AI 모델링 · 의료 데이터 · 서버/DB</p>
 <h1>박재순</h1>
-<!-- TODO: 한 줄 소개·희망 직무를 사용자 답변으로 교체 -->
-<p class="lede">의료 데이터를 <b>검증하고, DB에 쌓고, 통계와 모델로 해석</b>하는 일을 합니다. 팀 프로젝트에서는 Git으로 뼈대를 만들고 팀원 코드를 통합해 끝까지 실행되는 결과물로 묶는 역할을 주로 맡았어요.</p>
+<p class="lede">의료 · 원전 플랜트 · 경량화 딥러닝 연구(<b>제1저자 4건</b>, 논문경진대회 <b>금상 · 동상</b>)에 <b>서버 · DB 구축 경험</b>을 더한 AI 모델링 지원자입니다.</p>
+<ul class="chips" aria-label="희망 직무"><li>AI 모델링</li><li>의료 데이터 분석 · 처리</li><li>서버 · DB 관리</li><li>데이터 마이닝</li></ul>
 <div class="links">
-<a class="btn solid" href="#projects">프로젝트 보기</a>
+<a class="btn solid" href="#research">연구 보기</a>
+<a class="btn" href="#projects">프로젝트 보기</a>
 <a class="btn" href="https://github.com/Jaesoon546">GitHub</a>
-<a class="btn" href="https://jaesoon546.github.io/R/">R 학습노트</a>
-<a class="btn" href="https://jaesoon546.github.io/Python_MLDL/">Python 학습노트</a>
+<a class="btn" href="mailto:wotns3045@gmail.com">이메일</a>
 </div>
 </div>
 <div class="stats" aria-label="한눈에 보기">
-<div class="stat r"><b>3</b><span>팀 프로젝트 (통합·총괄 담당)</span></div>
-<div class="stat c"><b>0.833</b><span>당뇨 예측 Test ROC-AUC</span></div>
-<div class="stat"><b>249,049</b><span>전처리·적재한 BRFSS 행 수</span></div>
-<div class="stat"><b>71</b><span>심장질환 검증 pytest 통과</span></div>
+<div class="stat r"><b>4건</b><span>학술대회 발표, 모두 제1저자</span></div>
+<div class="stat r"><b>금 · 동</b><span>한국정보기술학회 대학생 논문경진대회</span></div>
+<div class="stat c"><b>0.13초</b><span>라즈베리파이 건당 추론 (TFLite 경량화)</span></div>
+<div class="stat c"><b>0.833</b><span>당뇨 예측 ROC-AUC (약 25만 건)</span></div>
 </div>
 </div>
 </header>
 
 <nav class="scroll" aria-label="목차">
-<a href="#career">경력</a><a href="#projects">프로젝트</a><a href="#skills">기술</a><a href="#notes">학습노트</a><a href="#contact">연락</a>
+<a href="#about">소개</a><a href="#career">경력·학력</a><a href="#research">연구·수상</a><a href="#projects">프로젝트</a><a href="#skills">기술</a><a href="#notes">학습노트</a><a href="#contact">연락</a>
 <button class="theme" id="theme" type="button" aria-label="화면 테마 바꾸기">테마: 자동</button>
 </nav>
 
-<section class="band" id="career"><div class="wrap">
-<h2>경력과 교육</h2>
+<section class="band" id="about"><div class="wrap">
+<h2>소개</h2>
 <div class="two">
 <div>
-<ol class="tl">
-<li class="c"><p class="when">2026.11 – 진행 중</p>
-<h3>바이오메디컬 인공지능 과정 (직업훈련)</h3>
-<p>건양대학교병원 · 미래융합교육원 (대전바이오융합)</p>
-<p class="note">Python · SQL · HTML/JS · Flask → R 통계·머신러닝 → Python 머신러닝·딥러닝. 팀 프로젝트 3회 (1차 · 2차 · 3-1차)</p></li>
-<!-- TODO: 이전 경력 항목 추가 -->
-<li class="todo"><p class="when">기간</p>
-<h3>이전 경력 (작성 예정)</h3>
-<p class="note">회사·직무·주요 업무와 성과를 받아 채울 자리예요.</p></li>
-</ol>
+<p>인공지능 · 빅데이터공학을 전공하고(전공 학점 <span class="num">4.09</span>/4.5) 의료, 원전 플랜트, 모델 경량화 분야에서 딥러닝 연구를 해 왔습니다. 학술대회 발표 4건을 모두 제1저자로 진행했고, 한국정보기술학회 대학생 논문경진대회에서 금상과 동상을 받았습니다.</p>
+<p>플랜트 미세누출 탐지 모델을 TensorFlow Lite로 경량화해 라즈베리파이에서 건당 <span class="num">0.13초</span>에 추론했고, 대학원에서는 양자화 · 프루닝을 결합한 경량화와 FPGA 기반 하드웨어 가속을 연구했습니다.</p>
+<p>ETRI 인턴(차량 번호판 데이터 라벨링, 객체 탐지 모델 분석)과 해부학교실 학부연구생(유전자 발현 군집화 연구, 서버 관리)을 거쳐, 지금은 건양대학교병원 바이오메디컬 인공지능 과정에서 GCP 서버와 MySQL을 직접 구축 · 운영하며 의료 데이터 프로젝트의 DB와 전처리를 맡고 있습니다.</p>
 </div>
 <div class="panel">
 <h3>일하는 방식</h3>
-<p>세 번의 팀 프로젝트에서 공통으로 한 일이에요.</p>
 <ul class="pts" style="padding-left:1.1em;margin:0">
-<li><b>뼈대 먼저</b> — 기능을 붙이기 전 실행되는 최소 구조를 만들고, 단계별 PR로 살을 붙임</li>
-<li><b>재현 가능하게</b> — 한 명령으로 전처리부터 결과까지 다시 돌고, 테스트로 확인</li>
-<li><b>근거를 남기기</b> — README에 실행법·결정 이유·한계·회고를 기록</li>
-<li><b>약한 분야를 맡기</b> — 팀원 각자 약한 분야를 맡아 배우도록 역할 분배</li>
+<li><b>데이터에서 핵심을 고릅니다</b> — 유방암 진단 연구에서 30여 개 특징 중 상위 10개만 골라 정확도 96.2%</li>
+<li><b>현장 데이터의 한계를 전처리로 넘습니다</b> — 비스듬히 찍힌 LED 패널 영상을 바로 세워 144개 소자 상태 복원</li>
+<li><b>모델이 실제로 돌아가게 만듭니다</b> — 39.7MB → 13.2MB 경량화, 라즈베리파이 0.13초 추론</li>
+<li><b>뼈대를 세우고 살을 붙이는 팀장</b> — 참여한 모든 팀에서 팀장을 맡아 기초 틀을 먼저 만들고 끝까지 완성해 제출</li>
+<li><b>같은 환경을 먼저 만듭니다</b> — 팀 전용 GCP 서버 · 공용 DB · RStudio Server를 구축해 팀원이 분석에 집중하도록</li>
 </ul>
 </div>
 </div>
 </div></section>
 
+<section class="band" id="career"><div class="wrap">
+<h2>경력 · 학력</h2>
+<div class="two">
+<div>
+<h3 style="font-size:17px;color:var(--mute)">연구 · 실무 · 교육</h3>
+<ol class="tl">
+<li class="c"><p class="when">2026.10 – 2027.04</p>
+<h3>바이오메디컬 인공지능 과정</h3>
+<p>건양대학교병원 (대전바이오융합) 직업훈련</p>
+<p class="note">GCP 서버 · MySQL 구축 · 운영, 의료 데이터 DB · 전처리 담당. 팀 프로젝트 3회 팀장 · 총괄</p></li>
+<li><p class="when">2021.06 – 2021.08</p>
+<h3>ETRI 인턴</h3>
+<p>KSB융합연구단 KSB인공지능응용연구실</p>
+<p class="note">주차장 차량 번호판 데이터 라벨링, 객체 탐지 모델 분석</p></li>
+<li><p class="when">2019.06 – 2020.02</p>
+<h3>해부학교실 학부연구생</h3>
+<p class="note">동물 유전자 발현 패턴 기반 계층적 군집화 연구, 연구실 서버 관리</p></li>
+</ol>
+</div>
+<div>
+<h3 style="font-size:17px;color:var(--mute)">학력 · 자격</h3>
+<ol class="tl">
+<li class="c"><p class="when">2022.02 – 2023.06</p>
+<h3>서울과학기술대학교 전자정보공학과</h3>
+<p>석 · 박사 통합과정 중퇴</p>
+<p class="note">Verilog 하드웨어 설계 기반 AI 반도체, 양자화 · 프루닝 결합 경량화, 라즈베리파이 · FPGA 하드웨어 가속</p></li>
+<li class="c"><p class="when">2018.02 – 2022.02</p>
+<h3>대구가톨릭대학교 인공지능 · 빅데이터공학과</h3>
+<p>학사 졸업 · 전체 <span class="num">3.8</span>/4.5 · 전공 <span class="num">4.09</span>/4.5</p></li>
+<li class="todo"><p class="when">준비 중</p>
+<h3>정보처리기사 · 빅데이터분석기사</h3></li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+<h2>연구 · 수상</h2>
+<p>학술대회 발표 4건, 모두 제1저자예요.</p>
+<ol class="pubs">
+<li><span class="when">2022.06 · 대학원</span><div>
+<p class="t">심층 신경망의 경량화를 위한 양자화와 프루닝 간의 호환 가능성 분석</p>
+<p class="v">대한전자공학회 학술대회</p>
+<p class="r">양자화와 프루닝을 함께 적용해, 프루닝만 쓸 때보다 정확도는 높이고 연산량은 약 <span class="num">1/16</span>로 줄임</p></div></li>
+<li><span class="when">2021.11 · 학사</span><div>
+<p class="t">플랜트 배관계 미세누출 지능형 감지를 위한 딥러닝 모델 구현 <span class="award b">동상</span></p>
+<p class="v">한국정보기술학회</p>
+<p class="r">기계잡음 속 미세누출을 판별하는 전이학습 기반 경량 모델. 정확도 <span class="num">96.71%</span>, TensorFlow Lite 변환으로 39.7MB → 13.2MB(약 66.7% 경량화), 라즈베리파이 건당 <span class="num">0.13초</span> 추론</p></div></li>
+<li><span class="when">2021.06 · 학사</span><div>
+<p class="t">중요 특징 추출과 합성곱 신경망을 이용한 암 진단 모델 연구 <span class="award">금상</span></p>
+<p class="v">한국정보기술학회</p>
+<p class="r">의사결정나무 특징 중요도로 상위 10개 특징만 골라 CNN에 적용, 정확도 <span class="num">96.2%</span> (SVM · KNN 등 기존 기계학습 최고 91.74%)</p>
+<div class="bars" aria-label="유방암 진단 정확도 비교">
+<span>제안 (상위 10개 + CNN)</span><div class="track"><div class="fill top" style="width:96.2%"></div></div><span class="v">96.2%</span>
+<span>기존 기계학습 최고</span><div class="track"><div class="fill" style="width:91.74%"></div></div><span class="v">91.74%</span>
+</div></div></li>
+<li><span class="when">2020.10 · 학사</span><div>
+<p class="t">원전 기기 이상 감지를 위한 딥러닝 기반의 LED 배열 데이터 복원 기법에 관한 연구</p>
+<p class="v">한국정보기술학회</p>
+<p class="r">패널 네 꼭짓점 좌표로 비스듬히 찍힌 영상을 바로 세우는 전처리를 제안하고, ResNet으로 LED <span class="num">144</span>개 소자의 ON/OFF 데이터를 복원</p></div></li>
+</ol>
+</div></section>
+
 <section class="band" id="projects"><div class="wrap">
 <h2>프로젝트</h2>
 <p>기술을 눌러 해당 프로젝트만 볼 수 있어요.</p>
-<div class="filters" role="group" aria-label="기술로 거르기">
+<div class="filters" role="group" aria-label="분류로 거르기">
 <button class="btn" type="button" data-f="all" aria-pressed="true">전체</button>
-<button class="btn" type="button" data-f="team" aria-pressed="false">팀</button>
-<button class="btn" type="button" data-f="solo" aria-pressed="false">개인</button>
+<button class="btn" type="button" data-f="lead" aria-pressed="false">팀장</button>
 <button class="btn" type="button" data-f="python" aria-pressed="false">Python</button>
 <button class="btn" type="button" data-f="r" aria-pressed="false">R</button>
-<button class="btn" type="button" data-f="sql" aria-pressed="false">SQL·DB</button>
+<button class="btn" type="button" data-f="sql" aria-pressed="false">서버·DB</button>
 <button class="btn" type="button" data-f="web" aria-pressed="false">웹</button>
 <button class="btn" type="button" data-f="ml" aria-pressed="false">통계·ML</button>
 </div>
 
 <div class="grid" id="cards">
 
-<article class="card feat" data-t="team r sql ml">
-<p class="kicker">2차 팀 프로젝트</p>
+<article class="card feat" data-t="lead r sql ml">
+<p class="kicker">직업훈련 2차 팀 프로젝트</p>
 <h3>당뇨병 통합 분석</h3>
-<p class="meta"><span>2026.11 – 12</span><span>공개 데이터 3종</span><!-- TODO: 역할 확인 --><span class="who">DB · 통합</span></p>
-<ul class="tags"><li>R</li><li>MySQL</li><li>testthat</li><li>로지스틱 회귀</li><li>랜덤포레스트</li><li>앙상블</li></ul>
-<p>BRFSS 2015 · DiaBD · Pima 당뇨 데이터를 출처별 분석본으로 전처리해 공용 MySQL에 적재하고, 통계 검정과 분류 모델을 R로 진행했어요.</p>
-<div class="role">전처리 규칙과 DB 적재·검증 스크립트, 팀원용 서버 RStudio 환경, 네 파일에 중복된 모델링 코드를 공통 모듈로 정리 (약 3,800줄 → 790줄)</div>
+<p class="meta"><span>2026.11 – 12</span><span>3명</span><span class="who">서버 관리 · DB · 전처리 · 통합</span></p>
+<ul class="tags"><li>GCP</li><li>MySQL</li><li>RStudio Server</li><li>R</li><li>testthat</li><li>로지스틱 회귀</li><li>랜덤포레스트</li></ul>
+<p>BRFSS 2015 · DiaBD · Pima 당뇨 데이터 약 25만 건을 출처별 분석본으로 전처리해 공용 MySQL에 적재하고, 통계 검정과 분류 모델을 R로 진행했어요.</p>
+<div class="role">GCP에 팀 전용 서버를 구축(팀원별 계정, 공용 데이터 폴더, MySQL 공용 DB, RStudio Server)해 3명이 같은 환경에서 같은 데이터를 다루게 함. 전처리 · 적재 · 검증 스크립트, 중복된 모델링 코드를 공통 모듈로 정리(약 3,800줄 → 790줄)</div>
 <p class="note" style="margin:0">Test 74,715명 · ROC-AUC</p>
 <div class="bars" aria-label="모델별 Test ROC-AUC">
 <span>앙상블 LR+RF</span><div class="track"><div class="fill top" style="width:83.3%"></div></div><span class="v">0.833</span>
@@ -188,20 +261,20 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 </div>
 <details><summary>주요 결과</summary>
 <ul class="pts">
-<li>연령·성별을 감안하면 고혈압이 있을 때 당뇨 가능성 약 4.1배, BMI 5 증가 시 약 1.61배</li>
+<li>연령 · 성별을 감안하면 고혈압이 있을 때 당뇨 가능성 약 4.1배, BMI 5 증가 시 약 1.61배</li>
 <li>BMI × 연령 상호작용: 나이가 많을수록 BMI 영향이 큼 (18–44세 1.43배 → 65세 이상 1.66배)</li>
 <li>한계: 설문 변수에 혈당 같은 검사 수치가 없어 ROC-AUC가 0.83 부근에서 멈춤</li>
 </ul></details>
 <div class="foot"><a href="https://github.com/Jaesoon546/project-R_DB">저장소 →</a></div>
 </article>
 
-<article class="card feat" data-t="team python sql">
-<p class="kicker">3-1차 팀 프로젝트</p>
+<article class="card feat" data-t="lead python sql">
+<p class="kicker">직업훈련 3-1차 팀 프로젝트</p>
 <h3>심장질환 데이터 도메인 이해 · 포맷 검증</h3>
-<p class="meta"><span>2026.12</span><span>2조 5명</span><span class="who">총괄</span></p>
+<p class="meta"><span>2026.12</span><span>5명</span><span class="who">총괄</span></p>
 <ul class="tags"><li>Python</li><li>pandas</li><li>DuckDB</li><li>pytest</li><li>GitHub Actions</li><li>Colab</li></ul>
-<p>UCI Heart Disease (Cleveland) 303명의 임상 변수 14개를 의미 → 포맷·단위 → 기술통계 → 실제 타입 순서로 검증하는 파이프라인이에요.</p>
-<div class="role">로딩 · <code>info()</code> 해석 · 결측 처리 · 검증 · 종합표 · 파트 취합, CLI(<code>check · validate · analyze · all</code>)와 테스트 구성</div>
+<p>UCI Heart Disease (Cleveland) 303명의 임상 변수 14개를 의미 → 포맷 · 단위 → 기술통계 → 실제 타입 순서로 검증하는 파이프라인이에요.</p>
+<div class="role">로딩 · <code>info()</code> 해석 · 결측 처리 · 검증 · 종합표 · 파트 취합, CLI(<code>check · validate · analyze · all</code>)와 pytest 71개 구성</div>
 <ul class="pts">
 <li><code>?</code>로 숨은 결측을 찾아 <code>ca</code> 4건 · <code>thal</code> 2건 드러냄</li>
 <li>숫자형 14개 중 진짜 연속형은 5개, 나머지 9개는 코드형임을 구분</li>
@@ -210,48 +283,47 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <div class="foot"><a href="https://github.com/Jaesoon546/project_Python_Domain">저장소 →</a></div>
 </article>
 
-<article class="card" data-t="team python sql web">
-<p class="kicker">1차 팀 프로젝트</p>
+<article class="card" data-t="lead python sql web">
+<p class="kicker">직업훈련 1차 팀 프로젝트</p>
 <h3>학교별 성적관리 홈페이지 (3tier)</h3>
-<p class="meta"><span>2026.11 · 결과발표 11/23</span><span>4명</span><span class="who">통합 · 발표</span></p>
+<p class="meta"><span>2026.11 · 결과발표 11/23</span><span>4명</span><span class="who">팀장 · 통합 · 발표</span></p>
 <ul class="tags"><li>Flask</li><li>MySQL 8.0</li><li>GCP</li><li>Bootstrap 5</li><li>JavaScript</li></ul>
-<p>브라우저 → Flask → MySQL로 나뉜 성적관리 웹 서비스. 관리자 · 교사 · 학생 세 역할마다 보이는 화면과 권한이 달라요.</p>
-<div class="role">Git 관리와 뼈대 통합, 등수 처리 방식 설계, 결과 발표</div>
+<p>HTML · Python · MySQL을 연결한 3tier 성적관리 웹 서비스. 관리자 · 교사 · 학생 세 역할마다 보이는 화면과 권한이 달라요.</p>
+<div class="role">뼈대 코드를 먼저 설계하고 역할을 나눈 뒤 팀원 코드를 단계적으로 통합, Git 관리, 등수 처리 방식 설계, 결과 발표</div>
 <ul class="pts">
 <li>계산은 Python, 저장은 프로시저, 등수는 뷰(<code>RANK()</code>), 이력은 트리거로 계층별 책임 분리</li>
 <li>비밀번호 해시 · CSRF 토큰 · 환경변수로 DB 접속 정보 관리</li>
-<li>AJAX 이름 검색, 삭제된 학생까지 조회되는 변경이력</li>
+<li>회고: 작업 환경을 처음에 맞추지 못해 통합에 시간이 많이 듦 → 2차에서 팀 전용 서버부터 구축</li>
 </ul>
 <div class="foot"><a href="https://github.com/Jaesoon546/project-3tier">저장소 →</a></div>
 </article>
 
-<article class="card" data-t="team r ml">
+<article class="card" data-t="lead ml">
+<p class="kicker">대외활동</p>
+<h3>인공지능 그랜드 챌린지 2단계 · 사물인지</h3>
+<p class="meta"><span>2020.11 – 12</span><span>정보통신기획평가원</span><span class="who">팀장</span></p>
+<ul class="tags"><li>딥러닝</li><li>객체 인지</li></ul>
+<p>사물인지 도전과제에 팀장으로 참여해 역할을 나누고 기초 틀을 먼저 마련해, 끝까지 완성해 제출했어요.</p>
+</article>
+
+<article class="card" data-t="lead python ml">
+<p class="kicker">대외활동</p>
+<h3>KBO 팀별 승률 · 타율 · 방어율 AI 예측</h3>
+<p class="meta"><span>2020.07 – 09</span><span>K-ICT 빅데이터센터</span><span class="who">팀장</span></p>
+<ul class="tags"><li>데이터 분석</li><li>예측 모델</li></ul>
+<p>프로야구 팀별 성적 데이터로 승률 · 타율 · 방어율을 예측하는 프로젝트를 팀장으로 이끌었어요.</p>
+</article>
+
+<article class="card" data-t="r ml">
 <p class="kicker">R 수업 팀과제</p>
 <h3>호주 날씨 데이터 전처리 · 시각화</h3>
-<p class="meta"><span>2026.11.29</span><span>2조 3명</span></p>
+<p class="meta"><span>2026.11.29</span><span>3명</span></p>
 <ul class="tags"><li>R</li><li>dplyr</li><li>ggplot2</li><li>patchwork</li></ul>
-<p>weatherAUS 데이터의 결측치 · 이상치 · 7:3 샘플링을 단순 방법(중앙값 대체 · IQR · 랜덤 분할)과 정교한 방법(시간 보간 · 장소별 대체 · 층화/시간 분할)으로 비교했어요.</p>
-<ul class="pts">
-<li>다음 날 강수량(<code>RISK_MM</code>)을 정답 유출 변수로 보고 제거</li>
-<li>기온 · 습도 · 강수 · 기압 · 풍속 관계 시각화</li>
-</ul>
+<p>weatherAUS 데이터의 결측치 · 이상치 · 7:3 샘플링을 단순 방법(중앙값 대체 · IQR · 랜덤 분할)과 정교한 방법(시간 보간 · 장소별 대체 · 층화/시간 분할)으로 비교했어요. 다음 날 강수량은 정답 유출 변수로 보고 제거했어요.</p>
 <div class="foot"><a href="https://github.com/Jaesoon546/R">저장소 →</a></div>
 </article>
 
-<article class="card" data-t="solo python r ml">
-<p class="kicker">개인</p>
-<h3>R · Python 인터랙티브 학습노트</h3>
-<p class="meta"><span>2026.11 – 진행 중</span><span>GitHub Pages</span></p>
-<ul class="tags"><li>HTML/CSS/JS</li><li>R</li><li>NumPy</li><li>pandas</li><li>scikit-learn</li></ul>
-<p>수업 코드를 개념 중심으로 다시 정리한 한 페이지 노트. 값을 직접 바꿔 보는 그림, 명령어 모음, 정답이 있는 확인 문제를 넣었어요.</p>
-<ul class="pts">
-<li>R: 행렬 → 데이터 다루기 → 통계 추론 → 분류 모델, 흐름 지도로 개념 연결</li>
-<li>Python: NumPy · Matplotlib · pandas · 전처리, R ↔ Python 대응표</li>
-</ul>
-<div class="foot"><a href="https://jaesoon546.github.io/R/">R 노트 →</a><a href="https://jaesoon546.github.io/Python_MLDL/">Python 노트 →</a></div>
-</article>
-
-<article class="card" data-t="team r ml">
+<article class="card" data-t="r ml">
 <p class="kicker">R 수업 팀과제</p>
 <h3>보스턴 집값 회귀 모델</h3>
 <p class="meta"><span>2026.12.02</span></p>
@@ -271,43 +343,52 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 
 <section class="band" id="skills"><div class="wrap">
 <h2>기술</h2>
-<p>프로젝트에서 실제로 쓴 기술만 적었어요. <span class="note">● 핵심으로 사용 · ○ 일부 사용</span></p>
-<div class="tbl"><table>
-<thead><tr><th>분야</th><th>기술</th><th>당뇨 (R·DB)</th><th>심장 (Python)</th><th>성적관리 (웹)</th></tr></thead>
-<tbody>
-<tr><td>언어</td><td>Python</td><td></td><td><span class="dot"></span></td><td><span class="dot"></span></td></tr>
-<tr><td></td><td>R</td><td><span class="dot"></span></td><td></td><td></td></tr>
-<tr><td></td><td>SQL</td><td><span class="dot"></span></td><td><span class="dot o"></span></td><td><span class="dot"></span></td></tr>
-<tr><td>데이터</td><td>pandas · NumPy</td><td></td><td><span class="dot"></span></td><td></td></tr>
-<tr><td></td><td>dplyr · ggplot2</td><td><span class="dot"></span></td><td></td><td></td></tr>
-<tr><td>DB</td><td>MySQL 8.0 (프로시저 · 뷰 · 트리거)</td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td></tr>
-<tr><td></td><td>DuckDB</td><td></td><td><span class="dot o"></span></td><td></td></tr>
-<tr><td>통계·ML</td><td>가설검정 · 상관 · VIF</td><td><span class="dot"></span></td><td><span class="dot o"></span></td><td></td></tr>
-<tr><td></td><td>로지스틱 · 트리 · 랜덤포레스트 · 앙상블</td><td><span class="dot"></span></td><td></td><td></td></tr>
-<tr><td>웹</td><td>Flask · HTML · JavaScript · Bootstrap</td><td></td><td></td><td><span class="dot"></span></td></tr>
-<tr><td>협업·운영</td><td>Git · GitHub PR</td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td></tr>
-<tr><td></td><td>테스트 (pytest · testthat · GitHub Actions)</td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td></tr>
-<tr><td></td><td>GCP VM · Linux · WSL2</td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td></tr>
-</tbody></table></div>
+<p>연구와 프로젝트에서 실제로 쓴 기술이에요.</p>
+<div class="sk">
+<div class="panel"><h3>딥러닝 · 모델링</h3>
+<ul class="tags"><li>TensorFlow</li><li>TensorFlow Lite</li><li>CNN · ResNet</li><li>전이학습</li><li>scikit-learn</li><li>로지스틱 · 트리 · 랜덤포레스트</li></ul>
+<p>암 진단 CNN, 미세누출 전이학습, LED 복원 ResNet, 당뇨 예측 앙상블</p></div>
+<div class="panel"><h3>경량화 · 하드웨어</h3>
+<ul class="tags"><li>양자화</li><li>프루닝</li><li>Verilog</li><li>FPGA</li><li>라즈베리파이</li></ul>
+<p>연산량 1/16, 모델 66.7% 경량화, 0.13초 온디바이스 추론</p></div>
+<div class="panel"><h3>서버 · DB</h3>
+<ul class="tags"><li>GCP VM</li><li>Linux</li><li>MySQL 8.0</li><li>RStudio Server</li><li>DuckDB</li></ul>
+<p>팀 전용 서버 구축 · 계정 관리, 프로시저 · 뷰 · 트리거, 25만 건 적재 · 검증</p></div>
+<div class="panel"><h3>데이터 분석</h3>
+<ul class="tags"><li>Python</li><li>pandas · NumPy</li><li>R</li><li>dplyr · ggplot2</li><li>SQL</li></ul>
+<p>가설검정 · 상관 · VIF, 특징 선택, 데이터 검증, 계층적 군집화</p></div>
+<div class="panel"><h3>웹</h3>
+<ul class="tags"><li>Flask</li><li>HTML · JavaScript</li><li>Bootstrap</li></ul>
+<p>역할별 권한 · 해시 · CSRF를 갖춘 3tier 서비스</p></div>
+<div class="panel"><h3>협업 · 품질</h3>
+<ul class="tags"><li>Git · GitHub PR</li><li>pytest · testthat</li><li>GitHub Actions</li><li>Notion</li></ul>
+<p>뼈대 → 단계별 PR, 한 명령으로 재현, README에 근거 기록</p></div>
+</div>
 </div></section>
 
 <section class="band" id="notes"><div class="wrap">
 <h2>학습노트</h2>
+<p>직업훈련 수업 코드를 개념 중심으로 다시 정리한 인터랙티브 노트예요. 값을 직접 바꿔 보는 그림과 확인 문제가 들어 있어요.</p>
 <div class="two">
 <div class="panel"><h3><a href="https://jaesoon546.github.io/R/">R 학습노트 →</a></h3>
-<p class="note" style="margin:0">1부 행렬과 벡터 · 2부 데이터 다루기 · 3부 통계 추론, 회귀, 차원 축소 · 4부 머신러닝: 분류</p></div>
+<p class="note" style="margin:0">행렬과 벡터 · 데이터 다루기 · 통계 추론, 회귀, 차원 축소 · 머신러닝 분류</p></div>
 <div class="panel"><h3><a href="https://jaesoon546.github.io/Python_MLDL/">Python 학습노트 →</a></h3>
-<p class="note" style="margin:0">1부 NumPy · 2부 인덱싱·선형대수·Matplotlib · 3부 pandas · 4부 데이터 정제와 전처리</p></div>
+<p class="note" style="margin:0">NumPy · 선형대수 · Matplotlib · pandas · 데이터 정제와 전처리</p></div>
 </div>
 </div></section>
 
 <section class="band" id="contact"><div class="wrap">
 <h2>연락</h2>
-<!-- TODO: 공개할 연락처 추가 -->
-<p><a href="https://github.com/Jaesoon546">github.com/Jaesoon546</a></p>
+<div class="tbl"><table style="max-width:560px">
+<tbody>
+<tr><th scope="row" style="border-bottom:1px solid var(--rule);width:7em">이메일</th><td><a href="mailto:wotns3045@gmail.com">wotns3045@gmail.com</a></td></tr>
+<tr><th scope="row" style="border-bottom:1px solid var(--rule)">전화</th><td><a href="tel:+821034055443">010-3405-5443</a></td></tr>
+<tr><th scope="row" style="border-bottom:1px solid var(--rule)">GitHub</th><td><a href="https://github.com/Jaesoon546">github.com/Jaesoon546</a></td></tr>
+<tr><th scope="row" style="border-bottom:1px solid var(--rule)">지역</th><td>대전광역시</td></tr>
+</tbody></table></div>
 </div></section>
 
-<footer><div class="wrap">© 2026 박재순 · 학습노트와 같은 디자인 규칙으로 만들었어요.</div></footer>
+<footer><div class="wrap">© 2026 박재순 · R · Python 학습노트와 같은 디자인 규칙으로 만들었어요.</div></footer>
 
 <script>
 {
