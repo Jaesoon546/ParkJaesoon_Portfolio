@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박재순 포트폴리오</title>
+<meta name="description" content="바이오메디컬 데이터 분석 포트폴리오 — 경력, 팀·개인 프로젝트, 기술, 학습노트">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* 학습노트(R·Python_MLDL)와 같은 디자인 규칙
+   COLOUR 흰 바탕, ink #10131a, carmine = 강조·역할, prussian = 기술·링크; 밤 #0f1217
+   TYPE Literata (숫자·영문) + Noto Serif KR (한글) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mute:light-dark(#596070,#9aa3b3);--rule:light-dark(#dde1e8,#2a303b);--panel:light-dark(#f5f6f8,#171b23);--row:light-dark(#c1121f,#ff6f76);--col:light-dark(#0b4f8a,#72b4ff);--rowbg:light-dark(#fce8e9,#3b1619);--colbg:light-dark(#e4eef8,#11283f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Literata,"Noto Serif KR",serif;overflow-x:clip}
+a{color:var(--col)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px);border-top:1px solid var(--rule)}
+.wrap{max-width:1140px;margin:0 auto}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:700}
+h2{font-size:clamp(25px,3.2vw,32px);font-weight:700}
+h3{font-size:21px;font-weight:700;margin:0 0 .3em}
+p{margin:0 0 1em;max-width:68ch}
+.lede{font-size:18.5px;color:var(--mute);max-width:62ch}
+.kicker{font-size:14px;font-weight:600;letter-spacing:.08em;color:var(--row);margin:0 0 .3em}
+.note{font-size:14px;color:var(--mute)}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--bg);border-top:1px solid var(--rule);white-space:nowrap;overflow-x:auto}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:999px;border:1px solid var(--rule)}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.theme{margin-left:auto;flex:none;font:15px Literata,"Noto Serif KR",serif;padding:8px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:15px Literata,"Noto Serif KR",serif;text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,.theme:focus-visible{outline:3px solid var(--col);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:clamp(28px,3.6vw,36px);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--mute)}
+.stat.r b{color:var(--row)}.stat.c b{color:var(--col)}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+.tl li{position:relative;padding:0 0 22px 22px}
+.tl li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--row)}
+.tl li.c::before{border-color:var(--col)}
+.tl li.todo::before{border-style:dashed;border-color:var(--mute)}
+.tl .when{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tl h3{font-size:19px;margin:.1em 0 .2em}
+.tl p{margin:0 0 .3em;font-size:15.5px}
+.todo-box{border:1px dashed var(--mute);border-radius:10px;padding:12px 16px;color:var(--mute);font-size:15px}
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.filters .btn{min-height:40px;padding:6px 14px;font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--rule);border-radius:12px;padding:20px;background:var(--bg);display:flex;flex-direction:column}
+.card[hidden]{display:none}
+.card.feat{border-color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute);margin:0 0 .6em}
+.meta .who{color:var(--row);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 .9em;padding:0;list-style:none}
+.tags li{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--colbg);color:var(--col)}
+.card ul.pts{margin:0 0 1em;padding-left:1.1em;font-size:15.5px}
+.card ul.pts li{margin:0 0 .3em}
+.card .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.card .foot a{font-size:14.5px}
+.role{background:var(--rowbg);border-left:3px solid var(--row);padding:8px 12px;border-radius:0 8px 8px 0;font-size:15px;margin:0 0 .9em}
+details{border-top:1px solid var(--rule);padding-top:8px;margin:0 0 .9em}
+summary{cursor:pointer;font-weight:600;font-size:15px;min-height:28px}
+/* bars */
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:14px;margin:8px 0}
+.bars .track{height:16px;background:var(--panel);border-radius:3px;overflow:hidden}
+.bars .fill{height:100%;background:var(--mute)}
+.bars .fill.top{background:var(--row)}
+.bars .v{font-variant-numeric:tabular-nums;text-align:right}
+/* tables */
+.tbl{overflow-x:auto;margin:0 0 1.4em}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;border-bottom:1.5px solid var(--ink)}
+td .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:3px;background:var(--col)}
+td .dot.o{background:transparent;border:1.5px solid var(--col)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.panel h3{font-size:19px}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 6px}}
+</style>
+</head>
+<body>
+
+<header class="band" style="border-top:0">
+<div class="wrap hero">
+<div>
+<p class="kicker">PORTFOLIO · 바이오메디컬 데이터 분석</p>
+<h1>박재순</h1>
+<!-- TODO: 한 줄 소개·희망 직무를 사용자 답변으로 교체 -->
+<p class="lede">의료 데이터를 <b>검증하고, DB에 쌓고, 통계와 모델로 해석</b>하는 일을 합니다. 팀 프로젝트에서는 Git으로 뼈대를 만들고 팀원 코드를 통합해 끝까지 실행되는 결과물로 묶는 역할을 주로 맡았어요.</p>
+<div class="links">
+<a class="btn solid" href="#projects">프로젝트 보기</a>
+<a class="btn" href="https://github.com/Jaesoon546">GitHub</a>
+<a class="btn" href="https://jaesoon546.github.io/R/">R 학습노트</a>
+<a class="btn" href="https://jaesoon546.github.io/Python_MLDL/">Python 학습노트</a>
+</div>
+</div>
+<div class="stats" aria-label="한눈에 보기">
+<div class="stat r"><b>3</b><span>팀 프로젝트 (통합·총괄 담당)</span></div>
+<div class="stat c"><b>0.833</b><span>당뇨 예측 Test ROC-AUC</span></div>
+<div class="stat"><b>249,049</b><span>전처리·적재한 BRFSS 행 수</span></div>
+<div class="stat"><b>71</b><span>심장질환 검증 pytest 통과</span></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="목차">
+<a href="#career">경력</a><a href="#projects">프로젝트</a><a href="#skills">기술</a><a href="#notes">학습노트</a><a href="#contact">연락</a>
+<button class="theme" id="theme" type="button" aria-label="화면 테마 바꾸기">테마: 자동</button>
+</nav>
+
+<section class="band" id="career"><div class="wrap">
+<h2>경력과 교육</h2>
+<div class="two">
+<div>
+<ol class="tl">
+<li class="c"><p class="when">2026.11 – 진행 중</p>
+<h3>바이오메디컬 인공지능 과정 (직업훈련)</h3>
+<p>건양대학교병원 · 미래융합교육원 (대전바이오융합)</p>
+<p class="note">Python · SQL · HTML/JS · Flask → R 통계·머신러닝 → Python 머신러닝·딥러닝. 팀 프로젝트 3회 (1차 · 2차 · 3-1차)</p></li>
+<!-- TODO: 이전 경력 항목 추가 -->
+<li class="todo"><p class="when">기간</p>
+<h3>이전 경력 (작성 예정)</h3>
+<p class="note">회사·직무·주요 업무와 성과를 받아 채울 자리예요.</p></li>
+</ol>
+</div>
+<div class="panel">
+<h3>일하는 방식</h3>
+<p>세 번의 팀 프로젝트에서 공통으로 한 일이에요.</p>
+<ul class="pts" style="padding-left:1.1em;margin:0">
+<li><b>뼈대 먼저</b> — 기능을 붙이기 전 실행되는 최소 구조를 만들고, 단계별 PR로 살을 붙임</li>
+<li><b>재현 가능하게</b> — 한 명령으로 전처리부터 결과까지 다시 돌고, 테스트로 확인</li>
+<li><b>근거를 남기기</b> — README에 실행법·결정 이유·한계·회고를 기록</li>
+<li><b>약한 분야를 맡기</b> — 팀원 각자 약한 분야를 맡아 배우도록 역할 분배</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap">
+<h2>프로젝트</h2>
+<p>기술을 눌러 해당 프로젝트만 볼 수 있어요.</p>
+<div class="filters" role="group" aria-label="기술로 거르기">
+<button class="btn" type="button" data-f="all" aria-pressed="true">전체</button>
+<button class="btn" type="button" data-f="team" aria-pressed="false">팀</button>
+<button class="btn" type="button" data-f="solo" aria-pressed="false">개인</button>
+<button class="btn" type="button" data-f="python" aria-pressed="false">Python</button>
+<button class="btn" type="button" data-f="r" aria-pressed="false">R</button>
+<button class="btn" type="button" data-f="sql" aria-pressed="false">SQL·DB</button>
+<button class="btn" type="button" data-f="web" aria-pressed="false">웹</button>
+<button class="btn" type="button" data-f="ml" aria-pressed="false">통계·ML</button>
+</div>
+
+<div class="grid" id="cards">
+
+<article class="card feat" data-t="team r sql ml">
+<p class="kicker">2차 팀 프로젝트</p>
+<h3>당뇨병 통합 분석</h3>
+<p class="meta"><span>2026.11 – 12</span><span>공개 데이터 3종</span><!-- TODO: 역할 확인 --><span class="who">DB · 통합</span></p>
+<ul class="tags"><li>R</li><li>MySQL</li><li>testthat</li><li>로지스틱 회귀</li><li>랜덤포레스트</li><li>앙상블</li></ul>
+<p>BRFSS 2015 · DiaBD · Pima 당뇨 데이터를 출처별 분석본으로 전처리해 공용 MySQL에 적재하고, 통계 검정과 분류 모델을 R로 진행했어요.</p>
+<div class="role">전처리 규칙과 DB 적재·검증 스크립트, 팀원용 서버 RStudio 환경, 네 파일에 중복된 모델링 코드를 공통 모듈로 정리 (약 3,800줄 → 790줄)</div>
+<p class="note" style="margin:0">Test 74,715명 · ROC-AUC</p>
+<div class="bars" aria-label="모델별 Test ROC-AUC">
+<span>앙상블 LR+RF</span><div class="track"><div class="fill top" style="width:83.3%"></div></div><span class="v">0.833</span>
+<span>LR + BMI²</span><div class="track"><div class="fill" style="width:83.2%"></div></div><span class="v">0.832</span>
+<span>랜덤포레스트</span><div class="track"><div class="fill" style="width:81.3%"></div></div><span class="v">0.813</span>
+<span>의사결정나무</span><div class="track"><div class="fill" style="width:79.8%"></div></div><span class="v">0.798</span>
+</div>
+<details><summary>주요 결과</summary>
+<ul class="pts">
+<li>연령·성별을 감안하면 고혈압이 있을 때 당뇨 가능성 약 4.1배, BMI 5 증가 시 약 1.61배</li>
+<li>BMI × 연령 상호작용: 나이가 많을수록 BMI 영향이 큼 (18–44세 1.43배 → 65세 이상 1.66배)</li>
+<li>한계: 설문 변수에 혈당 같은 검사 수치가 없어 ROC-AUC가 0.83 부근에서 멈춤</li>
+</ul></details>
+<div class="foot"><a href="https://github.com/Jaesoon546/project-R_DB">저장소 →</a></div>
+</article>
+
+<article class="card feat" data-t="team python sql">
+<p class="kicker">3-1차 팀 프로젝트</p>
+<h3>심장질환 데이터 도메인 이해 · 포맷 검증</h3>
+<p class="meta"><span>2026.12</span><span>2조 5명</span><span class="who">총괄</span></p>
+<ul class="tags"><li>Python</li><li>pandas</li><li>DuckDB</li><li>pytest</li><li>GitHub Actions</li><li>Colab</li></ul>
+<p>UCI Heart Disease (Cleveland) 303명의 임상 변수 14개를 의미 → 포맷·단위 → 기술통계 → 실제 타입 순서로 검증하는 파이프라인이에요.</p>
+<div class="role">로딩 · <code>info()</code> 해석 · 결측 처리 · 검증 · 종합표 · 파트 취합, CLI(<code>check · validate · analyze · all</code>)와 테스트 구성</div>
+<ul class="pts">
+<li><code>?</code>로 숨은 결측을 찾아 <code>ca</code> 4건 · <code>thal</code> 2건 드러냄</li>
+<li>숫자형 14개 중 진짜 연속형은 5개, 나머지 9개는 코드형임을 구분</li>
+<li>무증상 흉통(<code>cp = 4</code>)의 질환율 72.9% — 명목형으로 다뤄야 하는 근거</li>
+</ul>
+<div class="foot"><a href="https://github.com/Jaesoon546/project_Python_Domain">저장소 →</a></div>
+</article>
+
+<article class="card" data-t="team python sql web">
+<p class="kicker">1차 팀 프로젝트</p>
+<h3>학교별 성적관리 홈페이지 (3tier)</h3>
+<p class="meta"><span>2026.11 · 결과발표 11/23</span><span>4명</span><span class="who">통합 · 발표</span></p>
+<ul class="tags"><li>Flask</li><li>MySQL 8.0</li><li>GCP</li><li>Bootstrap 5</li><li>JavaScript</li></ul>
+<p>브라우저 → Flask → MySQL로 나뉜 성적관리 웹 서비스. 관리자 · 교사 · 학생 세 역할마다 보이는 화면과 권한이 달라요.</p>
+<div class="role">Git 관리와 뼈대 통합, 등수 처리 방식 설계, 결과 발표</div>
+<ul class="pts">
+<li>계산은 Python, 저장은 프로시저, 등수는 뷰(<code>RANK()</code>), 이력은 트리거로 계층별 책임 분리</li>
+<li>비밀번호 해시 · CSRF 토큰 · 환경변수로 DB 접속 정보 관리</li>
+<li>AJAX 이름 검색, 삭제된 학생까지 조회되는 변경이력</li>
+</ul>
+<div class="foot"><a href="https://github.com/Jaesoon546/project-3tier">저장소 →</a></div>
+</article>
+
+<article class="card" data-t="team r ml">
+<p class="kicker">R 수업 팀과제</p>
+<h3>호주 날씨 데이터 전처리 · 시각화</h3>
+<p class="meta"><span>2026.11.29</span><span>2조 3명</span></p>
+<ul class="tags"><li>R</li><li>dplyr</li><li>ggplot2</li><li>patchwork</li></ul>
+<p>weatherAUS 데이터의 결측치 · 이상치 · 7:3 샘플링을 단순 방법(중앙값 대체 · IQR · 랜덤 분할)과 정교한 방법(시간 보간 · 장소별 대체 · 층화/시간 분할)으로 비교했어요.</p>
+<ul class="pts">
+<li>다음 날 강수량(<code>RISK_MM</code>)을 정답 유출 변수로 보고 제거</li>
+<li>기온 · 습도 · 강수 · 기압 · 풍속 관계 시각화</li>
+</ul>
+<div class="foot"><a href="https://github.com/Jaesoon546/R">저장소 →</a></div>
+</article>
+
+<article class="card" data-t="solo python r ml">
+<p class="kicker">개인</p>
+<h3>R · Python 인터랙티브 학습노트</h3>
+<p class="meta"><span>2026.11 – 진행 중</span><span>GitHub Pages</span></p>
+<ul class="tags"><li>HTML/CSS/JS</li><li>R</li><li>NumPy</li><li>pandas</li><li>scikit-learn</li></ul>
+<p>수업 코드를 개념 중심으로 다시 정리한 한 페이지 노트. 값을 직접 바꿔 보는 그림, 명령어 모음, 정답이 있는 확인 문제를 넣었어요.</p>
+<ul class="pts">
+<li>R: 행렬 → 데이터 다루기 → 통계 추론 → 분류 모델, 흐름 지도로 개념 연결</li>
+<li>Python: NumPy · Matplotlib · pandas · 전처리, R ↔ Python 대응표</li>
+</ul>
+<div class="foot"><a href="https://jaesoon546.github.io/R/">R 노트 →</a><a href="https://jaesoon546.github.io/Python_MLDL/">Python 노트 →</a></div>
+</article>
+
+<article class="card" data-t="team r ml">
+<p class="kicker">R 수업 팀과제</p>
+<h3>보스턴 집값 회귀 모델</h3>
+<p class="meta"><span>2026.12.02</span></p>
+<ul class="tags"><li>R</li><li>선형회귀</li><li>step</li><li>다항회귀</li></ul>
+<p>단계적 변수 선택 모델에 제곱항을 더해 평가 RMSE를 줄였어요.</p>
+<div class="bars" aria-label="평가 RMSE (낮을수록 좋음)">
+<span>step</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">5.34</span>
+<span>+ 제곱항</span><div class="track"><div class="fill top" style="width:79.6%"></div></div><span class="v">4.25</span>
+</div>
+<p class="note">평가 RMSE, 낮을수록 좋음</p>
+<div class="foot"><a href="https://github.com/Jaesoon546/R/blob/main/R_begin/R_programing_8.R">코드 →</a></div>
+</article>
+
+</div>
+<p class="note" id="empty" hidden>이 조건에 맞는 프로젝트가 없어요.</p>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+<h2>기술</h2>
+<p>프로젝트에서 실제로 쓴 기술만 적었어요. <span class="note">● 핵심으로 사용 · ○ 일부 사용</span></p>
+<div class="tbl"><table>
+<thead><tr><th>분야</th><th>기술</th><th>당뇨 (R·DB)</th><th>심장 (Python)</th><th>성적관리 (웹)</th></tr></thead>
+<tbody>
+<tr><td>언어</td><td>Python</td><td></td><td><span class="dot"></span></td><td><span class="dot"></span></td></tr>
+<tr><td></td><td>R</td><td><span class="dot"></span></td><td></td><td></td></tr>
+<tr><td></td><td>SQL</td><td><span class="dot"></span></td><td><span class="dot o"></span></td><td><span class="dot"></span></td></tr>
+<tr><td>데이터</td><td>pandas · NumPy</td><td></td><td><span class="dot"></span></td><td></td></tr>
+<tr><td></td><td>dplyr · ggplot2</td><td><span class="dot"></span></td><td></td><td></td></tr>
+<tr><td>DB</td><td>MySQL 8.0 (프로시저 · 뷰 · 트리거)</td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td></tr>
+<tr><td></td><td>DuckDB</td><td></td><td><span class="dot o"></span></td><td></td></tr>
+<tr><td>통계·ML</td><td>가설검정 · 상관 · VIF</td><td><span class="dot"></span></td><td><span class="dot o"></span></td><td></td></tr>
+<tr><td></td><td>로지스틱 · 트리 · 랜덤포레스트 · 앙상블</td><td><span class="dot"></span></td><td></td><td></td></tr>
+<tr><td>웹</td><td>Flask · HTML · JavaScript · Bootstrap</td><td></td><td></td><td><span class="dot"></span></td></tr>
+<tr><td>협업·운영</td><td>Git · GitHub PR</td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td></tr>
+<tr><td></td><td>테스트 (pytest · testthat · GitHub Actions)</td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td></tr>
+<tr><td></td><td>GCP VM · Linux · WSL2</td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="notes"><div class="wrap">
+<h2>학습노트</h2>
+<div class="two">
+<div class="panel"><h3><a href="https://jaesoon546.github.io/R/">R 학습노트 →</a></h3>
+<p class="note" style="margin:0">1부 행렬과 벡터 · 2부 데이터 다루기 · 3부 통계 추론, 회귀, 차원 축소 · 4부 머신러닝: 분류</p></div>
+<div class="panel"><h3><a href="https://jaesoon546.github.io/Python_MLDL/">Python 학습노트 →</a></h3>
+<p class="note" style="margin:0">1부 NumPy · 2부 인덱싱·선형대수·Matplotlib · 3부 pandas · 4부 데이터 정제와 전처리</p></div>
+</div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+<h2>연락</h2>
+<!-- TODO: 공개할 연락처 추가 -->
+<p><a href="https://github.com/Jaesoon546">github.com/Jaesoon546</a></p>
+</div></section>
+
+<footer><div class="wrap">© 2026 박재순 · 학습노트와 같은 디자인 규칙으로 만들었어요.</div></footer>
+
+<script>
+{
+const root=document.documentElement,tb=document.getElementById('theme');
+const modes=['auto','light','dark'],label={auto:'자동',light:'밝게',dark:'어둡게'};
+let m=localStorage.getItem('theme')||'auto';
+const apply=()=>{if(m==='auto')root.removeAttribute('data-theme');else root.dataset.theme=m;tb.textContent='테마: '+label[m]};
+tb.addEventListener('click',()=>{m=modes[(modes.indexOf(m)+1)%3];localStorage.setItem('theme',m);apply()});
+apply();
+const bs=document.querySelectorAll('.filters .btn'),cards=document.querySelectorAll('#cards .card'),empty=document.getElementById('empty');
+bs.forEach(b=>b.addEventListener('click',()=>{
+  const f=b.dataset.f;let n=0;
+  bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  cards.forEach(c=>{const on=f==='all'||c.dataset.t.split(' ').includes(f);c.hidden=!on;n+=on});
+  empty.hidden=n>0;
+}));
+}
+</script>
+</body>
+</html>

@@ -1,3 +1,16 @@
-# ParkJaesoon_Portfolio
+# 박재순 포트폴리오
 
-박재순 포트폴리오 (GitHub Pages)
+**[포트폴리오 열기 → jaesoon546.github.io/ParkJaesoon_Portfolio](https://jaesoon546.github.io/ParkJaesoon_Portfolio/)** (원본: [index.html](index.html))
+
+경력, 팀·개인 프로젝트, 기술, 학습노트를 한 페이지에 정리했어요. [R 학습노트](https://jaesoon546.github.io/R/) · [Python 학습노트](https://jaesoon546.github.io/Python_MLDL/)와 같은 디자인 규칙을 써요.
+
+| 프로젝트 | 저장소 |
+|---|---|
+| 2차 팀 — 당뇨병 통합 분석 (R · MySQL) | [project-R_DB](https://github.com/Jaesoon546/project-R_DB) |
+| 3-1차 팀 — 심장질환 데이터 검증 (Python · DuckDB) | [project_Python_Domain](https://github.com/Jaesoon546/project_Python_Domain) |
+| 1차 팀 — 학교별 성적관리 홈페이지 (Flask · MySQL) | [project-3tier](https://github.com/Jaesoon546/project-3tier) |
+| R · Python 학습노트 | [R](https://github.com/Jaesoon546/R) · [Python_MLDL](https://github.com/Jaesoon546/Python_MLDL) |
+
+## GitHub Pages 설정
+
+Settings → Pages → Source: **Deploy from a branch**, Branch: `main` / `(root)`.
