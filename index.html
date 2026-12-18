@@ -4,49 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>박재순 포트폴리오</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="박재순 포트폴리오">
+<meta property="og:description" content="AI 모델링 · 의료 데이터 · 서버/DB — 제1저자 학술발표 4건, 논문경진대회 금상 · 동상">
+<meta property="og:image" content="https://jaesoon546.github.io/ParkJaesoon_Portfolio/images/profile.jpg">
 <meta name="description" content="박재순 — AI 모델링 · 의료 데이터 · 서버/DB 포트폴리오: 경력, 연구·수상, 프로젝트, 기술">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
 /* 학습노트(R·Python_MLDL)와 같은 디자인 규칙
    COLOUR 흰 바탕, ink #10131a, carmine = 강조·역할, prussian = 기술·링크; 밤 #0f1217
-   TYPE Literata (숫자·영문) + Noto Serif KR (한글) */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mute:light-dark(#596070,#9aa3b3);--rule:light-dark(#dde1e8,#2a303b);--panel:light-dark(#f5f6f8,#171b23);--row:light-dark(#c1121f,#ff6f76);--col:light-dark(#0b4f8a,#72b4ff);--rowbg:light-dark(#fce8e9,#3b1619);--colbg:light-dark(#e4eef8,#11283f)}
+   TYPE 제목 = Literata + Noto Serif KR(명조), 본문 = Pretendard(고딕)
+   SIZE 본문 4단계: 13 라벨 · 15 보조 · 16 본문 · 19 강조/소제목, 제목 2단계: h2 · h1 */
+:root{--serif:Literata,"Noto Serif KR",serif;--sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--xs:13px;--s:15px;--m:16px;--l:19px;color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mute:light-dark(#596070,#9aa3b3);--rule:light-dark(#dde1e8,#2a303b);--panel:light-dark(#f5f6f8,#171b23);--row:light-dark(#c1121f,#ff6f76);--col:light-dark(#0b4f8a,#72b4ff);--rowbg:light-dark(#fce8e9,#3b1619);--colbg:light-dark(#e4eef8,#11283f)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Literata,"Noto Serif KR",serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--m)/1.75 var(--sans);word-break:keep-all;overflow-x:clip}
 a{color:var(--col)}
+code{font-size:.88em;word-break:break-all}
 .band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px);border-top:1px solid var(--rule)}
 .wrap{max-width:1140px;margin:0 auto}
-h1,h2,h3{line-height:1.15;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
 h1{font-size:clamp(34px,5.4vw,52px);font-weight:700}
 h2{font-size:clamp(25px,3.2vw,32px);font-weight:700}
-h3{font-size:21px;font-weight:700;margin:0 0 .3em}
+h3{font-size:var(--l);font-weight:700;margin:0 0 .3em}
 p{margin:0 0 1em;max-width:68ch}
-.lede{font-size:18.5px;color:var(--mute);max-width:62ch}
-.kicker{font-size:14px;font-weight:600;letter-spacing:.08em;color:var(--row);margin:0 0 .3em}
-.note{font-size:14px;color:var(--mute)}
+.lede{font-size:var(--l);line-height:1.65;color:var(--mute);max-width:62ch}
+.kicker{font-size:var(--xs);font-weight:600;letter-spacing:.06em;color:var(--row);margin:0 0 .3em}
+.note{font-size:var(--s);color:var(--mute)}
 nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--bg);border-top:1px solid var(--rule);white-space:nowrap;overflow-x:auto}
-nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:999px;border:1px solid var(--rule)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:var(--s);padding:8px 12px;border-radius:999px;border:1px solid var(--rule)}
 nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--ink)}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
-.theme{margin-left:auto;flex:none;font:15px Literata,"Noto Serif KR",serif;padding:8px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.theme{margin-left:auto;flex:none;font:var(--s) var(--sans);padding:8px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:15px Literata,"Noto Serif KR",serif;text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:500 var(--s) var(--sans);text-decoration:none;cursor:pointer}
 .btn.solid{background:var(--ink);color:var(--bg)}
 .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .btn:focus-visible,.theme:focus-visible{outline:3px solid var(--col);outline-offset:2px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .stat{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
-.stat b{display:block;font-size:clamp(28px,3.6vw,36px);line-height:1.1;font-variant-numeric:tabular-nums}
-.stat span{font-size:14px;color:var(--mute)}
+.stat b{display:block;font-family:var(--serif);font-size:clamp(28px,3.6vw,36px);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:4px;line-height:1.45;font-size:var(--xs);color:var(--mute)}
 .stat.r b{color:var(--row)}.stat.c b{color:var(--col)}
 /* timeline */
 .tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
@@ -54,38 +62,44 @@ nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--ink)}
 .tl li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--row)}
 .tl li.c::before{border-color:var(--col)}
 .tl li.todo::before{border-style:dashed;border-color:var(--mute)}
-.tl .when{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
-.tl h3{font-size:19px;margin:.1em 0 .2em}
-.tl p{margin:0 0 .3em;font-size:15.5px}
-.todo-box{border:1px dashed var(--mute);border-radius:10px;padding:12px 16px;color:var(--mute);font-size:15px}
+.tl .when{font-size:var(--xs);color:var(--mute);font-variant-numeric:tabular-nums}
+.tl h3{font-size:var(--l);margin:.1em 0 .2em}
+.tl p{margin:0 0 .3em}
 /* projects */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.filters .btn{min-height:40px;padding:6px 14px;font-size:14.5px}
+.filters .btn{min-height:40px;padding:6px 14px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
 .card{border:1px solid var(--rule);border-radius:12px;padding:20px;background:var(--bg);display:flex;flex-direction:column}
 .card[hidden]{display:none}
+.grid.mini{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.grid.mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid.mini{grid-template-columns:minmax(0,1fr)}}
+.grid.mini .card{padding:16px;background:var(--panel)}
+.grid.mini .tags{margin:0 0 .6em}
+.sub{font-size:var(--s);font-weight:600;color:var(--mute);font-family:var(--sans);letter-spacing:0;margin:28px 0 12px}
+.contact th{width:7em;border-bottom:1px solid var(--rule)}
 .card.feat{border-color:var(--ink)}
-.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute);margin:0 0 .6em}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--xs);color:var(--mute);margin:0 0 .6em}
 .meta .who{color:var(--row);font-weight:600}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 .9em;padding:0;list-style:none}
-.tags li{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--colbg);color:var(--col)}
-.card ul.pts{margin:0 0 1em;padding-left:1.1em;font-size:15.5px}
+.tags li{font-size:var(--xs);padding:2px 9px;border-radius:999px;background:var(--colbg);color:var(--col)}
+.card{font-size:var(--s)}
+.card ul.pts,ul.pts{margin:0 0 1em;padding-left:1.1em}
 .card ul.pts li{margin:0 0 .3em}
 .card .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
-.card .foot a{font-size:14.5px}
-.role{background:var(--rowbg);border-left:3px solid var(--row);padding:8px 12px;border-radius:0 8px 8px 0;font-size:15px;margin:0 0 .9em}
+.role{background:var(--rowbg);border-left:3px solid var(--row);padding:8px 12px;border-radius:0 8px 8px 0;margin:0 0 .9em}
 details{border-top:1px solid var(--rule);padding-top:8px;margin:0 0 .9em}
-summary{cursor:pointer;font-weight:600;font-size:15px;min-height:28px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
 /* bars */
-.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:14px;margin:8px 0}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:var(--xs);margin:8px 0}
 .bars .track{height:16px;background:var(--panel);border-radius:3px;overflow:hidden}
 .bars .fill{height:100%;background:var(--mute)}
 .bars .fill.top{background:var(--row)}
 .bars .v{font-variant-numeric:tabular-nums;text-align:right}
 /* tables */
 .tbl{overflow-x:auto;margin:0 0 1.4em}
-table{border-collapse:collapse;width:100%;font-size:15.5px}
+table{border-collapse:collapse;width:100%}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
 th{font-weight:600;border-bottom:1.5px solid var(--ink)}
 td .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:3px;background:var(--col)}
@@ -93,26 +107,25 @@ td .dot.o{background:transparent;border:1.5px solid var(--col)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
-.panel h3{font-size:19px}
-footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
-@media(max-width:600px){table{font-size:14px}th,td{padding:7px 6px}}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--mute);font-size:var(--xs)}
+@media(max-width:600px){table{font-size:var(--s)}th,td{padding:7px 6px}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
-.chips li{font-size:14px;padding:4px 11px;border-radius:999px;border:1px solid var(--row);color:var(--row)}
+.chips li{font-size:var(--xs);padding:4px 11px;border-radius:999px;border:1px solid var(--row);color:var(--row)}
 .pubs{list-style:none;margin:0;padding:0}
 .pubs li{border-top:1px solid var(--rule);padding:16px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 18px}
 @media(max-width:640px){.pubs li{grid-template-columns:minmax(0,1fr)}}
-.pubs .when{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
-.pubs .t{font-weight:700;margin:0 0 .2em}
-.pubs .v{font-size:14.5px;color:var(--mute);margin:0 0 .4em}
-.pubs .r{margin:0;font-size:15.5px}
-.award{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--row);color:#fff;margin-left:6px;vertical-align:2px}
+.pubs .when{color:var(--mute);font-size:var(--xs);font-variant-numeric:tabular-nums}
+.pubs .t{font-family:var(--serif);font-size:var(--l);font-weight:700;line-height:1.4;margin:0 0 .2em}
+.pubs .v{font-size:var(--s);color:var(--mute);margin:0 0 .4em}
+.pubs .r{margin:0}
+.award{display:inline-block;font-family:var(--sans);font-size:var(--xs);font-weight:700;padding:1px 9px;border-radius:999px;background:var(--row);color:#fff;margin-left:6px;vertical-align:2px}
 .award.b{background:var(--mute)}
 .num{color:var(--row);font-weight:700;font-variant-numeric:tabular-nums}
 .sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.sk{grid-template-columns:minmax(0,1fr)}}
-.sk .panel h3{font-size:17px;margin:0 0 .5em}
-.sk .panel p{font-size:14.5px;color:var(--mute);margin:.5em 0 0}
+.sk .panel h3{margin:0 0 .5em}
+.sk .panel p{font-size:var(--s);color:var(--mute);margin:.5em 0 0}
 .sk .tags{margin:0}
 .idrow{display:flex;gap:clamp(16px,2.6vw,26px);align-items:center;margin:0 0 .6em}
 .photo{flex:none;width:clamp(96px,12vw,132px);height:auto;aspect-ratio:360/463;border-radius:10px;object-fit:cover;border:1px solid var(--rule);background:var(--panel)}
@@ -121,13 +134,13 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 @media(max-width:900px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.road{grid-template-columns:minmax(0,1fr)}}
 .step{border:1px solid var(--rule);border-radius:10px;padding:14px 16px;background:var(--panel);display:flex;flex-direction:column}
-.step .when{font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums}
-.step b{font-size:17px;display:block;margin:.1em 0 .3em}
-.step p{font-size:14.5px;margin:0 0 .5em}
-.step .out{margin-top:auto;font-size:14px}
+.step .when{font-size:var(--xs);color:var(--mute);font-variant-numeric:tabular-nums}
+.step b{font-family:var(--serif);font-size:var(--l);display:block;margin:.1em 0 .3em}
+.step p{font-size:var(--s);margin:0 0 .5em}
+.step .out{margin-top:auto;font-size:var(--s)}
 .step.team{border-color:var(--row)}
 .step.team .when{color:var(--row);font-weight:600}
-.lock{font-size:12.5px;color:var(--mute);border:1px solid var(--rule);border-radius:999px;padding:0 7px;margin-left:4px;white-space:nowrap}
+.lock{font-size:var(--xs);color:var(--mute);border:1px solid var(--rule);border-radius:999px;padding:0 7px;margin-left:4px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -159,7 +172,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 </header>
 
 <nav class="scroll" aria-label="목차">
-<a href="#about">소개</a><a href="#career">경력·학력</a><a href="#research">연구·수상</a><a href="#projects">프로젝트</a><a href="#skills">기술</a><a href="#learning">학습 기록</a><a href="#contact">연락</a>
+<a href="#about">소개</a><a href="#research">연구·수상</a><a href="#projects">프로젝트</a><a href="#career">경력·학력</a><a href="#skills">기술</a><a href="#learning">학습 기록</a><a href="#contact">연락</a>
 <button class="theme" id="theme" type="button" aria-label="화면 테마 바꾸기">테마: 자동</button>
 </nav>
 
@@ -167,13 +180,12 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <h2>소개</h2>
 <div class="two">
 <div>
-<p>인공지능 · 빅데이터공학을 전공하고(전공 학점 <span class="num">4.09</span>/4.5) 의료, 원전 플랜트, 모델 경량화 분야에서 딥러닝 연구를 해 왔습니다. 학술대회 발표 4건을 모두 제1저자로 진행했고, 한국정보기술학회 대학생 논문경진대회에서 금상과 동상을 받았습니다.</p>
-<p>플랜트 미세누출 탐지 모델을 TensorFlow Lite로 경량화해 라즈베리파이에서 건당 <span class="num">0.13초</span>에 추론했고, 대학원에서는 양자화 · 프루닝을 결합한 경량화와 FPGA 기반 하드웨어 가속을 연구했습니다.</p>
+<p>인공지능 · 빅데이터공학을 전공하고(전공 학점 <span class="num">4.09</span>/4.5) 의료, 원전 플랜트, 모델 경량화 분야에서 딥러닝 연구를 해 왔습니다. 학부에서는 미세누출 탐지 모델을 라즈베리파이에서 실시간으로 돌아가게 만들었고, 대학원에서는 양자화 · 프루닝 결합 경량화와 FPGA 기반 하드웨어 가속을 연구했습니다.</p>
 <p>ETRI 인턴(차량 번호판 데이터 라벨링, 객체 탐지 모델 분석)과 해부학교실 학부연구생(유전자 발현 군집화 연구, 서버 관리)을 거쳐, 지금은 건양대학교병원 바이오메디컬 인공지능 과정에서 GCP 서버와 MySQL을 직접 구축 · 운영하며 의료 데이터 프로젝트의 DB와 전처리를 맡고 있습니다.</p>
 </div>
 <div class="panel">
 <h3>일하는 방식</h3>
-<ul class="pts" style="padding-left:1.1em;margin:0">
+<ul class="pts" style="margin:0">
 <li><b>데이터에서 핵심을 고릅니다</b> — 유방암 진단 연구에서 30여 개 특징 중 상위 10개만 골라 정확도 96.2%</li>
 <li><b>현장 데이터의 한계를 전처리로 넘습니다</b> — 비스듬히 찍힌 LED 패널 영상을 바로 세워 144개 소자 상태 복원</li>
 <li><b>모델이 실제로 돌아가게 만듭니다</b> — 39.7MB → 13.2MB 경량화, 라즈베리파이 0.13초 추론</li>
@@ -184,45 +196,9 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 </div>
 </div></section>
 
-<section class="band" id="career"><div class="wrap">
-<h2>경력 · 학력</h2>
-<div class="two">
-<div>
-<h3 style="font-size:17px;color:var(--mute)">연구 · 실무 · 교육</h3>
-<ol class="tl">
-<li class="c"><p class="when">2026.10 – 2027.04</p>
-<h3>바이오메디컬 인공지능 과정</h3>
-<p>건양대학교병원 (대전바이오융합) 직업훈련</p>
-<p class="note">GCP 서버 · MySQL 구축 · 운영, 의료 데이터 DB · 전처리 담당. 팀 프로젝트 3회 팀장 · 총괄</p></li>
-<li><p class="when">2021.06 – 2021.08</p>
-<h3>ETRI 인턴</h3>
-<p>KSB융합연구단 KSB인공지능응용연구실</p>
-<p class="note">주차장 차량 번호판 데이터 라벨링, 객체 탐지 모델 분석</p></li>
-<li><p class="when">2019.06 – 2020.02</p>
-<h3>해부학교실 학부연구생</h3>
-<p class="note">동물 유전자 발현 패턴 기반 계층적 군집화 연구, 연구실 서버 관리</p></li>
-</ol>
-</div>
-<div>
-<h3 style="font-size:17px;color:var(--mute)">학력 · 자격</h3>
-<ol class="tl">
-<li class="c"><p class="when">2022.02 – 2023.06</p>
-<h3>서울과학기술대학교 전자정보공학과</h3>
-<p>석 · 박사 통합과정 중퇴</p>
-<p class="note">Verilog 하드웨어 설계 기반 AI 반도체, 양자화 · 프루닝 결합 경량화, 라즈베리파이 · FPGA 하드웨어 가속</p></li>
-<li class="c"><p class="when">2018.02 – 2022.02</p>
-<h3>대구가톨릭대학교 인공지능 · 빅데이터공학과</h3>
-<p>학사 졸업 · 전체 <span class="num">3.8</span>/4.5 · 전공 <span class="num">4.09</span>/4.5</p></li>
-<li class="todo"><p class="when">준비 중</p>
-<h3>정보처리기사 · 빅데이터분석기사</h3></li>
-</ol>
-</div>
-</div>
-</div></section>
-
 <section class="band" id="research"><div class="wrap">
 <h2>연구 · 수상</h2>
-<p>학술대회 발표 4건, 모두 제1저자예요.</p>
+<p>학술대회 발표 4건, 모두 제1저자로 진행했습니다.</p>
 <ol class="pubs">
 <li><span class="when">2022.06 · 대학원</span><div>
 <p class="t">심층 신경망의 경량화를 위한 양자화와 프루닝 간의 호환 가능성 분석</p>
@@ -249,7 +225,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 
 <section class="band" id="projects"><div class="wrap">
 <h2>프로젝트</h2>
-<p>기술을 눌러 해당 프로젝트만 볼 수 있어요.</p>
+<p>주요 프로젝트 4개와 대외활동 · 수업 과제로 나눴습니다. 분류를 누르면 해당 프로젝트만 볼 수 있습니다.</p>
 <div class="filters" role="group" aria-label="분류로 거르기">
 <button class="btn" type="button" data-f="all" aria-pressed="true">전체</button>
 <button class="btn" type="button" data-f="lead" aria-pressed="false">팀장</button>
@@ -268,7 +244,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <h3>당뇨병 통합 분석</h3>
 <p class="meta"><span>2026.11 – 12</span><span>3명</span><span class="who">서버 관리 · DB · 전처리 · 통합</span></p>
 <ul class="tags"><li>GCP</li><li>MySQL</li><li>RStudio Server</li><li>R</li><li>testthat</li><li>로지스틱 회귀</li><li>랜덤포레스트</li></ul>
-<p>BRFSS 2015 · DiaBD · Pima 당뇨 데이터 약 25만 건을 출처별 분석본으로 전처리해 공용 MySQL에 적재하고, 통계 검정과 분류 모델을 R로 진행했어요.</p>
+<p>BRFSS 2015 · DiaBD · Pima 당뇨 데이터 약 25만 건을 출처별 분석본으로 전처리해 공용 MySQL에 적재하고, 통계 검정과 분류 모델을 R로 진행했습니다.</p>
 <div class="role">GCP에 팀 전용 서버를 구축(팀원별 계정, 공용 데이터 폴더, MySQL 공용 DB, RStudio Server)해 3명이 같은 환경에서 같은 데이터를 다루게 함. 전처리 · 적재 · 검증 스크립트, 중복된 모델링 코드를 공통 모듈로 정리(약 3,800줄 → 790줄)</div>
 <p class="note" style="margin:0">Test 74,715명 · ROC-AUC</p>
 <div class="bars" aria-label="모델별 Test ROC-AUC">
@@ -291,7 +267,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <h3>심장질환 데이터 도메인 이해 · 포맷 검증</h3>
 <p class="meta"><span>2026.12</span><span>5명</span><span class="who">총괄</span></p>
 <ul class="tags"><li>Python</li><li>pandas</li><li>DuckDB</li><li>pytest</li><li>GitHub Actions</li><li>Colab</li></ul>
-<p>UCI Heart Disease (Cleveland) 303명의 임상 변수 14개를 의미 → 포맷 · 단위 → 기술통계 → 실제 타입 순서로 검증하는 파이프라인이에요.</p>
+<p>UCI Heart Disease (Cleveland) 303명의 임상 변수 14개를 의미 → 포맷 · 단위 → 기술통계 → 실제 타입 순서로 검증하는 파이프라인입니다.</p>
 <div class="role">로딩 · <code>info()</code> 해석 · 결측 처리 · 검증 · 종합표 · 파트 취합, CLI(<code>check · validate · analyze · all</code>)와 pytest 71개 구성</div>
 <ul class="pts">
 <li><code>?</code>로 숨은 결측을 찾아 <code>ca</code> 4건 · <code>thal</code> 2건 드러냄</li>
@@ -306,7 +282,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <h3>반도체 ETF 5분 방향 스위칭 봇 · 백테스트</h3>
 <p class="meta"><span>2026.12 – 진행 중</span><span>Python 표준 라이브러리</span><span class="who">단독</span></p>
 <ul class="tags"><li>Python</li><li>증권 Open API</li><li>SQLite</li><li>kNN · 로지스틱 · LightGBM</li><li>워크포워드 검증</li><li>unittest</li></ul>
-<p>토스증권 Open API로 1분봉을 받아 5분봉을 만들고, SOXX · QQQ 모멘텀과 상관으로 과거 유사 구간 60개를 찾아 다음 방향 빈도를 계산해 SOXL · SOXS 사이를 오가는 자동매매 프로그램이에요.</p>
+<p>토스증권 Open API로 1분봉을 받아 5분봉을 만들고, SOXX · QQQ 모멘텀과 상관으로 과거 유사 구간 60개를 찾아 다음 방향 빈도를 계산해 SOXL · SOXS 사이를 오가는 자동매매 프로그램입니다.</p>
 <div class="role">실시간 감시 · 주문 · 체결 확인 · 익절/손절 · 일 손절 한도까지 직접 설계. 체결 여부가 불확실한 주문은 SQLite에 남기고 멈추도록 해 장애 시 상태가 꼬이지 않게 함</div>
 <ul class="pts">
 <li>연구용 백테스트: none · momentum · kNN · logit · LightGBM 비교, 거래일 단위 워크포워드 + 마지막 5거래일 보류 구간</li>
@@ -316,12 +292,12 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <div class="foot"><span class="note">비공개 저장소</span></div>
 </article>
 
-<article class="card" data-t="lead python sql web">
+<article class="card feat" data-t="lead python sql web">
 <p class="kicker">직업훈련 1차 팀 프로젝트</p>
 <h3>학교별 성적관리 홈페이지 (3tier)</h3>
 <p class="meta"><span>2026.11 · 결과발표 11/23</span><span>4명</span><span class="who">팀장 · 통합 · 발표</span></p>
 <ul class="tags"><li>Flask</li><li>MySQL 8.0</li><li>GCP</li><li>Bootstrap 5</li><li>JavaScript</li></ul>
-<p>HTML · Python · MySQL을 연결한 3tier 성적관리 웹 서비스. 관리자 · 교사 · 학생 세 역할마다 보이는 화면과 권한이 달라요.</p>
+<p>HTML · Python · MySQL을 연결한 3tier 성적관리 웹 서비스. 관리자 · 교사 · 학생 세 역할마다 보이는 화면과 권한이 다릅니다.</p>
 <div class="role">뼈대 코드를 먼저 설계하고 역할을 나눈 뒤 팀원 코드를 단계적으로 통합, Git 관리, 등수 처리 방식 설계, 결과 발표</div>
 <ul class="pts">
 <li>계산은 Python, 저장은 프로시저, 등수는 뷰(<code>RANK()</code>), 이력은 트리거로 계층별 책임 분리</li>
@@ -331,12 +307,17 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <div class="foot"><a href="https://github.com/Jaesoon546/project-3tier">저장소 →</a></div>
 </article>
 
+</div>
+
+<h3 class="sub" id="minihead">대외활동 · 수업 과제</h3>
+<div class="grid mini" id="mini">
+
 <article class="card" data-t="lead ml">
 <p class="kicker">대외활동</p>
 <h3>인공지능 그랜드 챌린지 2단계 · 사물인지</h3>
 <p class="meta"><span>2020.11 – 12</span><span>정보통신기획평가원</span><span class="who">팀장</span></p>
 <ul class="tags"><li>딥러닝</li><li>객체 인지</li></ul>
-<p>사물인지 도전과제에 팀장으로 참여해 역할을 나누고 기초 틀을 먼저 마련해, 끝까지 완성해 제출했어요.</p>
+<p>사물인지 도전과제에 팀장으로 참여해 역할을 나누고 기초 틀을 먼저 마련해, 끝까지 완성해 제출했습니다.</p>
 </article>
 
 <article class="card" data-t="lead python ml">
@@ -344,7 +325,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <h3>KBO 팀별 승률 · 타율 · 방어율 AI 예측</h3>
 <p class="meta"><span>2020.07 – 09</span><span>K-ICT 빅데이터센터</span><span class="who">팀장</span></p>
 <ul class="tags"><li>데이터 분석</li><li>예측 모델</li></ul>
-<p>프로야구 팀별 성적 데이터로 승률 · 타율 · 방어율을 예측하는 프로젝트를 팀장으로 이끌었어요.</p>
+<p>프로야구 팀별 성적 데이터로 승률 · 타율 · 방어율을 예측하는 프로젝트를 팀장으로 이끌었습니다.</p>
 </article>
 
 <article class="card" data-t="sql">
@@ -352,7 +333,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <h3>병원 · 환자 · 진단 DB</h3>
 <p class="meta"><span>2026.11</span></p>
 <ul class="tags"><li>MySQL</li><li>HeidiSQL</li><li>다대다 관계</li></ul>
-<p>병원 · 환자 · 병명을 연결 테이블로 잇는 다대다 구조를 설계하고, 집계 · NULL 처리 · 변수 · 테이블 백업 · 컬럼 추가와 CASE 분류까지 쿼리로 다뤘어요.</p>
+<p>병원 · 환자 · 병명을 연결 테이블로 잇는 다대다 구조를 설계하고, 집계 · NULL 처리 · 변수 · 테이블 백업 · 컬럼 추가와 CASE 분류까지 쿼리로 다뤘습니다.</p>
 <div class="foot"><span class="note">비공개 저장소</span></div>
 </article>
 
@@ -361,7 +342,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <h3>성적 관리 프로그램 (v1 → v3 → 팀)</h3>
 <p class="meta"><span>2026.11.05 – 11.11</span></p>
 <ul class="tags"><li>Python</li><li>객체 지향</li><li>PyMySQL</li></ul>
-<p>2차원 리스트 → 함수화 → 클래스로 같은 프로그램을 세 번 다시 짠 뒤, 팀과제에서 Student · Management · Menu 클래스로 나눴어요. 이 Student 클래스가 1차 팀 프로젝트 성적관리 홈페이지의 출발점이 됐어요.</p>
+<p>2차원 리스트 → 함수화 → 클래스로 같은 프로그램을 세 번 다시 짠 뒤, 팀과제에서 Student · Management · Menu 클래스로 나눴습니다. 이 Student 클래스가 1차 팀 프로젝트 성적관리 홈페이지의 출발점이 되었습니다.</p>
 <div class="foot"><span class="note">비공개 저장소</span></div>
 </article>
 
@@ -370,7 +351,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <h3>호주 날씨 데이터 전처리 · 시각화</h3>
 <p class="meta"><span>2026.11.29</span><span>3명</span></p>
 <ul class="tags"><li>R</li><li>dplyr</li><li>ggplot2</li><li>patchwork</li></ul>
-<p>weatherAUS 데이터의 결측치 · 이상치 · 7:3 샘플링을 단순 방법(중앙값 대체 · IQR · 랜덤 분할)과 정교한 방법(시간 보간 · 장소별 대체 · 층화/시간 분할)으로 비교했어요. 다음 날 강수량은 정답 유출 변수로 보고 제거했어요.</p>
+<p>weatherAUS 데이터의 결측치 · 이상치 · 7:3 샘플링을 단순 방법(중앙값 대체 · IQR · 랜덤 분할)과 정교한 방법(시간 보간 · 장소별 대체 · 층화/시간 분할)으로 비교했습니다. 다음 날 강수량은 정답 유출 변수로 보고 제거했습니다.</p>
 <div class="foot"><a href="https://github.com/Jaesoon546/R">저장소 →</a></div>
 </article>
 
@@ -379,7 +360,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <h3>보스턴 집값 회귀 모델</h3>
 <p class="meta"><span>2026.12.02</span></p>
 <ul class="tags"><li>R</li><li>선형회귀</li><li>step</li><li>다항회귀</li></ul>
-<p>단계적 변수 선택 모델에 제곱항을 더해 평가 RMSE를 줄였어요.</p>
+<p>단계적 변수 선택 모델에 제곱항을 더해 평가 RMSE를 줄였습니다.</p>
 <div class="bars" aria-label="평가 RMSE (낮을수록 좋음)">
 <span>step</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">5.34</span>
 <span>+ 제곱항</span><div class="track"><div class="fill top" style="width:79.6%"></div></div><span class="v">4.25</span>
@@ -389,12 +370,48 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 </article>
 
 </div>
-<p class="note" id="empty" hidden>이 조건에 맞는 프로젝트가 없어요.</p>
+<p class="note" id="empty" hidden>이 조건에 맞는 프로젝트가 없습니다.</p>
+</div></section>
+
+<section class="band" id="career"><div class="wrap">
+<h2>경력 · 학력</h2>
+<div class="two">
+<div>
+<h3 class="sub" style="margin-top:0">연구 · 실무 · 교육</h3>
+<ol class="tl">
+<li class="c"><p class="when">2026.10 – 2027.04</p>
+<h3>바이오메디컬 인공지능 과정</h3>
+<p>건양대학교병원 (대전바이오융합) 직업훈련</p>
+<p class="note">GCP 서버 · MySQL 구축 · 운영, 의료 데이터 DB · 전처리 담당. 팀 프로젝트 3회 팀장 · 총괄</p></li>
+<li><p class="when">2021.06 – 2021.08</p>
+<h3>ETRI 인턴</h3>
+<p>KSB융합연구단 KSB인공지능응용연구실</p>
+<p class="note">주차장 차량 번호판 데이터 라벨링, 객체 탐지 모델 분석</p></li>
+<li><p class="when">2019.06 – 2020.02</p>
+<h3>해부학교실 학부연구생</h3>
+<p class="note">동물 유전자 발현 패턴 기반 계층적 군집화 연구, 연구실 서버 관리</p></li>
+</ol>
+</div>
+<div>
+<h3 class="sub" style="margin-top:0">학력 · 자격</h3>
+<ol class="tl">
+<li class="c"><p class="when">2022.02 – 2023.06</p>
+<h3>서울과학기술대학교 전자정보공학과</h3>
+<p>석 · 박사 통합과정 중퇴</p>
+<p class="note">Verilog 하드웨어 설계 기반 AI 반도체, 양자화 · 프루닝 결합 경량화, 라즈베리파이 · FPGA 하드웨어 가속</p></li>
+<li class="c"><p class="when">2018.02 – 2022.02</p>
+<h3>대구가톨릭대학교 인공지능 · 빅데이터공학과</h3>
+<p>학사 졸업 · 전체 <span class="num">3.8</span>/4.5 · 전공 <span class="num">4.09</span>/4.5</p></li>
+<li class="todo"><p class="when">준비 중</p>
+<h3>정보처리기사 · 빅데이터분석기사</h3></li>
+</ol>
+</div>
+</div>
 </div></section>
 
 <section class="band" id="skills"><div class="wrap">
 <h2>기술</h2>
-<p>연구와 프로젝트에서 실제로 쓴 기술이에요.</p>
+<p>연구와 프로젝트에서 실제로 쓴 기술입니다.</p>
 <div class="sk">
 <div class="panel"><h3>딥러닝 · 모델링</h3>
 <ul class="tags"><li>TensorFlow</li><li>TensorFlow Lite</li><li>CNN · ResNet</li><li>전이학습</li><li>scikit-learn</li><li>LightGBM</li><li>로지스틱 · 트리 · 랜덤포레스트</li></ul>
@@ -419,7 +436,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 
 <section class="band" id="learning"><div class="wrap">
 <h2>학습 기록</h2>
-<p>바이오메디컬 인공지능 과정에서 배운 순서예요. 수업마다 저장소를 따로 두고 README로 정리했고, 앞 단계 결과물이 다음 단계의 출발점이 되도록 이어 왔어요.</p>
+<p>바이오메디컬 인공지능 과정에서 배운 순서입니다. 수업마다 저장소를 따로 두고 README로 정리했고, 앞 단계 결과물이 다음 단계의 출발점이 되도록 이어 왔습니다.</p>
 <div class="road">
 <div class="step"><span class="when">11/03 – 11/16</span><b>Python 기초 · 객체 지향</b><p>자료구조, 함수, 클래스 · 상속, PyMySQL 연동. 성적 프로그램을 리스트 → 함수 → 클래스로 세 번 작성</p><span class="out">python <span class="lock">비공개</span></span></div>
 <div class="step"><span class="when">11월</span><b>MySQL</b><p>JOIN · 서브쿼리 · GROUP BY, 뷰 · 함수 · 프로시저 · 트리거, 이벤트 스케줄러, 병원 DB 팀 프로젝트</p><span class="out">MySQL <span class="lock">비공개</span></span></div>
@@ -440,16 +457,16 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 
 <section class="band" id="contact"><div class="wrap">
 <h2>연락</h2>
-<div class="tbl"><table style="max-width:560px">
+<div class="tbl"><table class="contact" style="max-width:560px">
 <tbody>
-<tr><th scope="row" style="border-bottom:1px solid var(--rule);width:7em">이메일</th><td><a href="mailto:wotns3045@gmail.com">wotns3045@gmail.com</a></td></tr>
-<tr><th scope="row" style="border-bottom:1px solid var(--rule)">전화</th><td><a href="tel:+821034055443">010-3405-5443</a></td></tr>
-<tr><th scope="row" style="border-bottom:1px solid var(--rule)">GitHub</th><td><a href="https://github.com/Jaesoon546">github.com/Jaesoon546</a></td></tr>
-<tr><th scope="row" style="border-bottom:1px solid var(--rule)">지역</th><td>대전광역시</td></tr>
+<tr><th scope="row">이메일</th><td><a href="mailto:wotns3045@gmail.com">wotns3045@gmail.com</a></td></tr>
+<tr><th scope="row">전화</th><td><a href="tel:+821034055443">010-3405-5443</a></td></tr>
+<tr><th scope="row">GitHub</th><td><a href="https://github.com/Jaesoon546">github.com/Jaesoon546</a></td></tr>
+<tr><th scope="row">지역</th><td>대전광역시</td></tr>
 </tbody></table></div>
 </div></section>
 
-<footer><div class="wrap">© 2026 박재순 · R · Python 학습노트와 같은 디자인 규칙으로 만들었어요.</div></footer>
+<footer><div class="wrap">© 2026 박재순 · R · Python 학습노트와 같은 디자인 규칙으로 만들었습니다.</div></footer>
 
 <script>
 {
@@ -459,12 +476,13 @@ let m=localStorage.getItem('theme')||'auto';
 const apply=()=>{if(m==='auto')root.removeAttribute('data-theme');else root.dataset.theme=m;tb.textContent='테마: '+label[m]};
 tb.addEventListener('click',()=>{m=modes[(modes.indexOf(m)+1)%3];localStorage.setItem('theme',m);apply()});
 apply();
-const bs=document.querySelectorAll('.filters .btn'),cards=document.querySelectorAll('#cards .card'),empty=document.getElementById('empty');
+const bs=document.querySelectorAll('.filters .btn'),cards=document.querySelectorAll('#projects .card'),empty=document.getElementById('empty');
 bs.forEach(b=>b.addEventListener('click',()=>{
   const f=b.dataset.f;let n=0;
   bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
   cards.forEach(c=>{const on=f==='all'||c.dataset.t.split(' ').includes(f);c.hidden=!on;n+=on});
   empty.hidden=n>0;
+  document.getElementById('minihead').hidden=![...document.querySelectorAll('#mini .card')].some(c=>!c.hidden);
 }));
 }
 </script>
