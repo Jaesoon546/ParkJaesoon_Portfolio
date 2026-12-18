@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박재순 | BNF Technology 지원 포트폴리오</title>
+<meta name="robots" content="noindex">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+
+<style>
+:root{--or:#EF8009;--or2:#FABF8F;--ink:#0B0E11;--ink2:#151a20;--line:#2a3038;--tx:#555;--w:1040px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;color:#222;background:#fff;line-height:1.65;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,14,17,.82);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{color:var(--or);font-weight:800;letter-spacing:.5px;font-size:17px;line-height:1}
+.brand small{display:block;color:#9aa0a6;font-weight:500;font-size:9px;letter-spacing:3px;margin-top:4px}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{color:#e8e8e8;font-size:14px;font-weight:600}
+nav ul a:hover{color:var(--or)}
+/* hero */
+.hero{background:radial-gradient(ellipse at 70% 20%,#1d252e 0%,var(--ink) 60%);color:#fff;padding:140px 0 70px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(#000 40%,transparent)}
+.hero .wrap{position:relative}
+.eyebrow{color:var(--or);font-size:12px;font-weight:700;letter-spacing:3px}
+.hero-top{display:flex;gap:36px;align-items:flex-end;margin-top:14px}
+.photo{width:128px;height:160px;border-radius:6px;background:#1f262e center/cover;flex:none;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:#59616b;font-size:12px}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+h1{font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.5px}
+h1 em{font-style:normal;color:var(--or)}
+.lead{color:#b9bfc6;font-size:17px;margin-top:18px}
+.lead b{color:#fff}
+.scope{margin-top:42px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.35);padding:16px 18px 10px}
+.scope-h{display:flex;justify-content:space-between;font-size:11px;color:#7d858e;letter-spacing:1.5px;font-family:ui-monospace,Consolas,monospace}
+.scope-h .alarm{color:var(--or)}
+.scope-h .alarm:before{content:"●";margin-right:6px;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.15}}
+svg.wave{width:100%;height:120px;display:block}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.kpi div{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:rgba(255,255,255,.02)}
+.kpi b{display:block;color:var(--or);font-size:32px;font-weight:800;line-height:1.1;letter-spacing:-1px}
+.kpi span{color:#9aa0a6;font-size:13px}
+.cta{display:flex;gap:10px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:4px;font-weight:700;font-size:14px;border:1px solid var(--or);color:var(--or)}
+.btn.f{background:var(--or);color:#fff}
+/* chapters strip */
+.strip{background:var(--ink2);padding:0 0 56px}
+.strip .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;transform:translateY(-1px)}
+.ch{background:#fff;border-radius:6px;padding:18px 16px 16px;position:relative;transition:.25s;border-top:3px solid var(--or)}
+.ch:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.ch .n{color:var(--or);font-weight:800;font-size:13px;letter-spacing:1px}
+.ch h3{font-size:16px;margin:4px 0 2px;color:#000}
+.ch p{font-size:12.5px;color:var(--tx);line-height:1.5}
+.ch .ar{position:absolute;right:14px;bottom:12px;width:24px;height:24px;border-radius:50%;background:var(--or);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+/* sections */
+section{padding:96px 0}
+section.alt{background:#f6f6f6}
+.sh{margin-bottom:40px}
+.sh .k{color:var(--or);font-size:12px;font-weight:700;letter-spacing:3px}
+.sh h2{font-size:34px;line-height:1.3;color:#000;letter-spacing:-1px;margin-top:8px}
+.sh p{color:var(--tx);margin-top:10px;font-size:16px}
+.case{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
+.flow{list-style:none;border-left:2px solid #eee}
+.flow li{padding:0 0 18px 20px;position:relative}
+.flow li:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--or)}
+.flow b{display:block;color:#000;font-size:15px}
+.flow span{color:var(--tx);font-size:14.5px}
+.panel{background:#fff;border:1px solid #eee;border-radius:8px;padding:22px}
+.alt .panel{border-color:#e4e4e4}
+.panel h4{font-size:13px;color:#888;letter-spacing:1px;margin-bottom:14px;font-weight:700}
+.bar{margin:10px 0}
+.bar .l{display:flex;justify-content:space-between;font-size:13px;color:#333}
+.bar .t{height:10px;background:#eee;border-radius:5px;margin-top:4px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:#b8b8b8;border-radius:5px;width:0;transition:width 1.2s ease}
+.bar.me .t i{background:var(--or)}
+.big{font-size:40px;font-weight:800;color:var(--or);letter-spacing:-1px;line-height:1.1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:12px;border:1px solid #ddd;border-radius:20px;padding:3px 10px;color:#444;background:#fff}
+.link{margin-top:16px;font-size:14px;color:#000;font-weight:700;border-left:3px solid var(--or);padding-left:10px;background:#fff8f0;padding:10px 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.stat3 div{text-align:center;border:1px solid #eee;border-radius:6px;padding:14px 6px;background:#fff}
+.stat3 b{display:block;font-size:24px;color:var(--or);font-weight:800}
+.stat3 span{font-size:12px;color:var(--tx)}
+/* research */
+.paper{display:grid;grid-template-columns:90px 1fr auto;gap:18px;padding:18px 0;border-bottom:1px solid #eee;align-items:baseline}
+.paper .d{color:#999;font-size:13px;font-weight:600}
+.paper h3{font-size:16px;color:#000}
+.paper p{font-size:14px;color:var(--tx)}
+.medal{font-size:12px;font-weight:800;padding:3px 10px;border-radius:3px;background:var(--or);color:#fff;white-space:nowrap}
+.medal.s{background:#9aa0a6}
+.medal.n{background:transparent;color:#bbb;border:1px solid #ddd}
+/* talent */
+.tal{display:grid;grid-template-columns:200px 1fr;gap:30px}
+.tal-l h2{font-size:28px;color:#000}
+.tal-row{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid #eee}
+.tal-row b{color:#000;font-size:17px}
+.tal-row b:before{content:"";display:inline-block;width:8px;height:8px;background:var(--or);margin-right:8px;vertical-align:middle;transform:rotate(45deg)}
+.tal-row p{font-size:14.5px;color:var(--tx)}
+.tal-row p em{font-style:normal;color:#000;font-weight:700}
+/* others & timeline */
+.mini{border:1px solid #e4e4e4;border-radius:8px;padding:20px;background:#fff}
+.mini .m{font-size:12px;color:#999}
+.mini h3{font-size:17px;color:#000;margin:4px 0 6px}
+.mini p{font-size:14px;color:var(--tx)}
+.tl{list-style:none}
+.tl li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid #eee}
+.tl .d{color:var(--or);font-weight:700;font-size:13.5px}
+.tl b{color:#000}
+.tl p{font-size:14px;color:var(--tx)}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:40px}
+.sk{border:1px solid #e4e4e4;border-radius:8px;padding:16px 18px;background:#fff}
+.sk h4{font-size:14px;color:#000;margin-bottom:8px}
+.sk h4 span{color:var(--or);margin-right:6px}
+/* footer */
+footer{background:var(--ink);color:#c9ced4;padding:80px 0 40px}
+footer h2{font-size:34px;color:#fff;letter-spacing:-1px;line-height:1.3}
+footer h2 em{font-style:normal;color:var(--or)}
+.ct{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ct a{border:1px solid var(--line);border-radius:4px;padding:12px 18px;font-size:14px}
+.ct a:hover{border-color:var(--or);color:var(--or)}
+.copy{margin-top:60px;font-size:12px;color:#5f666e;border-top:1px solid var(--line);padding-top:18px}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rv.on{opacity:1;transform:none}
+@media(max-width:860px){nav ul{display:none}h1{font-size:34px}.kpi,.strip .grid{grid-template-columns:repeat(2,1fr)}.case,.two,.tal,.skills{grid-template-columns:1fr}.hero-top{flex-direction:column;align-items:flex-start}.paper{grid-template-columns:1fr}.tl li{grid-template-columns:1fr}}
+:root{--w:1216px;--or:#ff901e}
+html{scroll-padding-top:68px}
+body{letter-spacing:-.025em}
+.rv{opacity:1;transform:none}
+nav{background:#0b0e11f5;border-color:#ffffff1c}
+nav .wrap{height:72px}
+.brand{display:flex;align-items:center;gap:12px;color:white;font:700 17px Arial;letter-spacing:1px}
+.brand svg{width:35px}
+nav ul{gap:34px;align-items:center}
+nav ul a{font-size:14px;font-weight:500}
+nav ul li:last-child a{border:1px solid #58616a;padding:8px 16px;border-radius:4px}
+.hero{padding:72px 0 0;background:radial-gradient(ellipse at 78% 43%,#1a222a,transparent 52%),#0b0e11}
+.intro{display:flex;align-items:center;min-height:clamp(510px,63vh,660px);position:relative;padding:68px 0}
+.words{z-index:1}
+.eyebrow,.sh .k{font:600 12px/1.5 monospace;letter-spacing:1.7px}
+.eyebrow:before,.sh .k:before{content:"";display:inline-block;width:30px;height:2px;background:var(--or);vertical-align:middle;margin-right:12px}
+h1{font-size:clamp(38px,4.28vw,62px);letter-spacing:-.065em;line-height:1.22;margin:22px 0 20px}
+.lead{line-height:1.8;font-size:17px;color:#c0c6ce}
+.btn{display:flex;align-items:center;gap:18px;color:white;border-color:#555e68;padding:13px 21px}
+.btn.f{color:#111;border-color:var(--or)}
+.btn:hover{background:white;border-color:white;color:#111}
+#graph{position:absolute;width:60%;right:-6%;height:auto;pointer-events:none}
+.stats{border-top:1px solid #ffffff30;display:grid;grid-template-columns:repeat(4,1fr);padding:36px 0 44px}
+.stats a{padding-left:14%;border-left:1px solid #ffffff26;display:flex;flex-direction:column;gap:9px;color:#c1c7cd;font-size:14px}
+.stats a:first-child{padding:0;border:none}
+.stats strong{font:bold 44px/1.1 Arial;letter-spacing:-2px;color:var(--or)}
+.stats small{font-size:23px;margin-left:4px}
+.stats a:hover strong{color:white}
+section{padding:78px 0}
+.sh .k,.tl .d{color:#aa5200}
+.sh h2{font-size:38px;letter-spacing:-.05em}
+.panel,.mini,.sk{border-color:#dfe2e6;padding:26px}
+.flow span,.tal-row p,.mini p,.tl p{font-size:16px}
+.flow b{font-size:17px}
+.big,.stat3 b{color:#bd5600}
+.panel h4,.mini .m,.paper .d{color:#59616a}
+.paper{grid-template-columns:92px 1fr 70px 32%;align-items:center;gap:24px;padding:28px 0}
+.paper h3{font-size:19px;line-height:1.5;margin-bottom:8px}
+.paper>*{min-width:0}.paper figure{padding:12px 18px;background:#f6f7f9;border-radius:6px}
+figure svg{width:100%;display:block}
+.medal{text-align:center;background:#ffe9cf;color:#9a4700}
+.medal.s{color:#893e19;background:#f2e1d7}
+.medal.n{color:#50565c}
+.sizes{font-size:11px}
+.sizes hr{height:5px;border:none;background:#9fa9b3;margin:3px 0}
+button{background:none;color:inherit;font:inherit;cursor:pointer;border:none}
+.filters{display:flex;gap:8px}
+.filters button{font-size:14px;border:1px solid #dadde0;padding:7px 16px;border-radius:30px}
+.filters [aria-pressed=true]{color:white;background:#14181c}
+[hidden],#menu{display:none}
+.copy{color:#a4abb2}
+@media(max-width:860px){
+#menu{display:block;color:white;font-size:22px}
+nav ul.open{display:grid;position:absolute;top:64px;left:0;right:0;background:#101419;padding:24px 28px;gap:24px}
+nav .wrap{height:64px}
+.wrap{padding:0 22px}
+.intro{display:block;padding:46px 0 10px}
+#graph{position:relative;width:105%;max-width:550px;display:block;right:auto;margin:0 auto -4%}
+h1{font-size:clamp(32px,8.5vw,48px)}
+.lead{font-size:15px}
+.stats{grid-template-columns:1fr 1fr;row-gap:26px;padding:24px 0 32px}
+.stats a{font-size:12px;padding-left:10%}
+.stats a:nth-child(odd){padding:0;border:0}
+.stats strong{font-size:32px}
+.stats small{font-size:17px}
+.sh h2,footer h2{font-size:26px}
+section{padding:54px 0}
+.paper{grid-template-columns:1fr auto;gap:10px}
+.paper>div:nth-child(2),.paper figure{grid-column:1/-1}
+.paper .medal{grid-column:2;grid-row:1}
+.paper figure{max-width:440px}
+.tal-row{grid-template-columns:55px 1fr}
+.tal-row b:before{display:none}
+.stat3{grid-template-columns:1fr}
+.big{font-size:clamp(21px,6.5vw,27px)}.panel{padding:18px}.filters{gap:4px}
+.eyebrow{font-size:10px;letter-spacing:1px}
+.filters button,.btn{padding:9px 12px;font-size:13px}
+.tl li{gap:4px}
+}
+@media print{nav,.cta,.filters{display:none}.paper[hidden]{display:grid}section{padding:20px 0}.panel,.paper,.mini,li{break-inside:avoid}.hero,footer{print-color-adjust:exact}}
+</style></head><body>
+<nav><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M0 17H6L11 6L16 27L22 2L27 22L30 14H36" fill="none" stroke="#ff901e" stroke-width="3"/></svg>PARK JAESOON</a>
+<button id="menu" aria-label="메뉴" aria-expanded="false">☰</button><ul><li><a href="#detect">대표 프로젝트</a></li><li><a href="#research">연구·수상</a></li><li><a href="#talent">BNF와 나</a></li><li><a href="#more">경험·기술</a></li><li><a href="#contact">연락하기 ↗</a></li></ul></div></nav>
+<header class="hero" id="top"><div class="wrap"><div class="intro"><div class="words">
+<div class="eyebrow">PORTFOLIO FOR BNF TECHNOLOGY</div>
+<h1>소음 속에서<br><em>미세누출 신호</em>를<br>찾았습니다.</h1>
+<p class="lead">AI·시스템 엔지니어 <b>박재순</b>입니다.<br>배관 소리를 분석하는 모델을 만들고,<br>라즈베리파이에서 추론 속도까지 검증했습니다.</p>
+<div class="cta"><a class="btn f" href="#detect">프로젝트 보기 <span>↓</span></a><a class="btn" href="https://github.com/Jaesoon546" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+<canvas id="graph" width="1440" height="1000" aria-label="배관 소음 속에 두드러진 누출 신호를 주황색으로 강조한 예시 파형"></canvas></div>
+<div class="stats"><a href="#detect"><strong>96.71<small>%</small></strong>미세누출 탐지 정확도</a><a href="#detect"><strong>0.13<small>초</small></strong>라즈베리파이 건당 추론</a><a href="#lighten"><strong><small>약 </small>1/16</strong>양자화·프루닝 후 연산량</a><a href="#research"><strong>4<small>건</small></strong>제1저자 학술 발표</a></div></div></header>
+<section id="detect"><div class="wrap">
+  <div class="sh rv"><div class="k">CHAPTER 01 · DETECT</div><h2>기계 소음에 묻힌<br>배관 미세누출 신호를 찾았습니다</h2><p>한국원자력연구원 공동 연구 · 제1저자 · 한국정보기술학회 대학생 논문경진대회 동상 (2021.11)</p></div>
+  <div class="case">
+    <ul class="flow rv">
+      <li><b>문제</b><span>발전 플랜트는 기계 소음이 커서 작은 누출 신호가 묻힙니다. 파워 스펙트럼으로 바꿔도 누출과 소음이 모두 저주파 대역에 나타나 눈으로 구분할 수 없었습니다.</span></li>
+      <li><b>접근</b><span>스펙트럼의 국소 패턴을 1D CNN으로 먼저 학습하고, 학습된 합성곱 층을 특징 추출기로 가져와 그 위에 LSTM을 쌓았습니다. (훈련 13,400건 · 시험 5,745건)</span></li>
+      <li><b>배포</b><span>TensorFlow Lite로 변환해 39.7MB 모델을 13.2MB로 줄이고, 라즈베리파이에서 건당 0.13초 판별을 직접 확인했습니다.</span></li>
+    </ul>
+    <div class="panel rv">
+      <h4>같은 조건 정확도 비교 <span style="font-weight:400">(90~100% 구간 확대)</span></h4>
+      <div class="bar me"><div class="l"><span>1D CNN + LSTM (제안)</span><b>96.71%</b></div><div class="t"><i style="width:67.1%"></i></div></div>
+      <div class="bar"><div class="l"><span>1D CNN</span><span>96.52%</span></div><div class="t"><i style="width:65.2%"></i></div></div>
+      <div class="bar"><div class="l"><span>MLP</span><span>95.34%</span></div><div class="t"><i style="width:53.4%"></i></div></div>
+      <div class="link">1D CNN 단독 모델보다 정확도가 0.19%p 높았습니다.</div>
+      <div class="tags"><span>TensorFlow</span><span>TFLite</span><span>1D CNN</span><span>LSTM</span><span>Raspberry Pi</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="lighten" class="alt"><div class="wrap">
+  <div class="sh rv"><div class="k">CHAPTER 02 · LIGHTEN</div><h2>정확도는 지키고,<br>모델은 현장에 맞게 가볍게</h2><p>학부에서는 배관 탐지 모델의 파일 크기를 줄였고, 대학원에서는 신경망의 연산량을 줄이는 방법을 연구했습니다.</p></div>
+  <div class="two">
+    <div class="panel rv"><h4>학부 · TFLite 변환</h4><div class="big">39.7MB → 13.2MB</div><p style="color:var(--tx);margin-top:8px">약 66.7% 경량화, 라즈베리파이 건당 0.13초 추론</p></div>
+    <div class="panel rv"><h4>대학원 · 양자화 + 프루닝</h4><div class="big">연산량 약 1/16</div><p style="color:var(--tx);margin-top:8px">두 기법의 호환성을 분석해 프루닝만 쓸 때보다 정확도는 높이고 연산량은 줄였습니다. (대한전자공학회, 2022.06, 제1저자)</p></div>
+  </div>
+  <div class="panel rv" style="margin-top:16px"><h4>하드웨어까지 이어진 연구</h4><p style="color:var(--tx)">서울과학기술대학교 석·박사 통합과정에서 Verilog 기반 AI 반도체, 라즈베리파이·FPGA 가속을 연구했습니다.</p><div class="tags"><span>Quantization</span><span>Pruning</span><span>Verilog</span><span>FPGA</span><span>Raspberry Pi</span></div></div>
+</div></section>
+
+<section id="operate"><div class="wrap">
+  <div class="sh rv"><div class="k">CHAPTER 03 · OPERATE</div><h2>팀이 같은 환경에서 일하도록<br>서버부터 만듭니다</h2><p>건양대학교병원 바이오메디컬 인공지능 과정 · 팀 프로젝트 3회 팀장·총괄</p></div>
+  <div class="case">
+    <ul class="flow rv">
+      <li><b>첫 프로젝트의 교훈</b><span>공용 서버와 DB 없이 진행한 3-tier 웹서비스(Flask · MySQL)는 최종 통합에 많은 시간이 들었습니다.</span></li>
+      <li><b>팀 전용 서버 구축</b><span>GCP에 팀원별 계정, 공용 폴더, 공용 MySQL, RStudio Server를 갖춘 서버를 만들었습니다. 팀원은 SSH 키로만 접속하고 관리자 권한은 나눴습니다.</span></li>
+      <li><b>기록과 문서화</b><span>권한 오류를 하나씩 해결하며 기록해, 처음 보는 사람도 따라 할 수 있는 서버 구축 문서로 정리했습니다.</span></li>
+    </ul>
+    <div class="panel rv"><h4>운영 스택</h4><div class="tags" style="margin-top:0"><span>GCP VM</span><span>Linux</span><span>MySQL 8.0</span><span>RStudio Server</span><span>SSH</span><span>GitHub</span><span>Notion</span></div>
+      <div class="link">학부연구생 때 연구실 서버 관리 → 지금은 팀 프로젝트 서버를 직접 구축·운영</div></div>
+  </div>
+</div></section>
+
+<section id="scale" class="alt"><div class="wrap">
+  <div class="sh rv"><div class="k">CHAPTER 04 · SCALE</div><h2>약 25만 건 의료 데이터를<br>한 서버에 모아 분석했습니다</h2><p>당뇨병 통합 분석 · 2026.11–12 · 팀 3명 · 서버 관리, DB, 전처리, 통합 담당</p></div>
+  <div class="stat3 rv"><div><b>25만 건</b><span>BRFSS·DiaBD·Pima 통합</span></div><div><b>0.833</b><span>ROC-AUC (테스트 74,715명)</span></div><div><b>3,800→790</b><span>코드 줄 수 정리</span></div></div>
+  <p class="rv" style="color:var(--tx);margin-top:18px">공용 MySQL에 적재하고 R로 통계·분류 모델을 만들었습니다. 혈당 같은 검사 수치가 없는 데이터에서 모델이 어느 정도까지 구분할 수 있는지 평가하고 분석의 한계를 기록했습니다.</p>
+  <div class="tags rv"><span>GCP</span><span>MySQL</span><span>R</span><span>testthat</span><span>Logistic Regression</span><span>Random Forest</span></div>
+</div></section>
+
+<section id="research"><div class="wrap">
+  <div class="sh rv"><div class="k">RESEARCH</div><h2>제1저자로 발표한 연구 4건</h2><p>연구 방법과 결과를 요약한 개념도입니다.</p></div>
+  <div class="rv">
+    <div class="filters"><button aria-pressed="true" data-cat="all">전체 4</button><button aria-pressed="false" data-cat="grad">대학원</button><button aria-pressed="false" data-cat="undergrad">학부</button><button aria-pressed="false" data-cat="award">수상작</button></div><div class="paper" data-kind="grad"><div class="d">2022.06</div><div><h3>심층 신경망 경량화를 위한 양자화와 프루닝 간의 호환 가능성 분석</h3><p>대한전자공학회 · 연산량 약 1/16</p></div><span class="medal n">대학원</span><figure><svg viewBox="0 0 280 96" class="w-full h-auto">
+            <!-- Dense Network -->
+            <g transform="translate(8, 18)">
+              <circle cx="8" cy="12" r="4" fill="#9CA3AF"/>
+              <circle cx="8" cy="30" r="4" fill="#9CA3AF"/>
+              <circle cx="8" cy="48" r="4" fill="#9CA3AF"/>
+              <circle cx="36" cy="12" r="4" fill="#9CA3AF"/>
+              <circle cx="36" cy="30" r="4" fill="#9CA3AF"/>
+              <circle cx="36" cy="48" r="4" fill="#9CA3AF"/>
+              <line x1="12" y1="12" x2="32" y2="12" stroke="#D1D5DB" stroke-width="1.2"/>
+              <line x1="12" y1="12" x2="32" y2="30" stroke="#D1D5DB" stroke-width="1.2"/>
+              <line x1="12" y1="12" x2="32" y2="48" stroke="#D1D5DB" stroke-width="1.2"/>
+              <line x1="12" y1="30" x2="32" y2="12" stroke="#D1D5DB" stroke-width="1.2"/>
+              <line x1="12" y1="30" x2="32" y2="30" stroke="#D1D5DB" stroke-width="1.2"/>
+              <line x1="12" y1="30" x2="32" y2="48" stroke="#D1D5DB" stroke-width="1.2"/>
+              <line x1="12" y1="48" x2="32" y2="12" stroke="#D1D5DB" stroke-width="1.2"/>
+              <line x1="12" y1="48" x2="32" y2="30" stroke="#D1D5DB" stroke-width="1.2"/>
+              <line x1="12" y1="48" x2="32" y2="48" stroke="#D1D5DB" stroke-width="1.2"/>
+              <text x="22" y="70" text-anchor="middle" font-size="9" fill="#6B7280">원본 망</text>
+            </g>
+            <!-- Arrow -->
+            <path d="M62 48 L78 48 M74 44 L78 48 L74 52" stroke="#9CA3AF" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <!-- Pruning -->
+            <g transform="translate(88, 18)">
+              <circle cx="8" cy="12" r="4" fill="#4B5563"/>
+              <circle cx="8" cy="30" r="4" fill="#E5E7EB" stroke="#D1D5DB" stroke-dasharray="2,1"/>
+              <circle cx="8" cy="48" r="4" fill="#4B5563"/>
+              <circle cx="36" cy="12" r="4" fill="#E5E7EB" stroke="#D1D5DB" stroke-dasharray="2,1"/>
+              <circle cx="36" cy="30" r="4" fill="#4B5563"/>
+              <circle cx="36" cy="48" r="4" fill="#4B5563"/>
+              <line x1="12" y1="12" x2="32" y2="30" stroke="#4B5563" stroke-width="1.5"/>
+              <line x1="12" y1="48" x2="32" y2="48" stroke="#4B5563" stroke-width="1.5"/>
+              <text x="22" y="70" text-anchor="middle" font-size="9" fill="#6B7280">프루닝</text>
+            </g>
+            <!-- Plus -->
+            <text x="148" y="52" text-anchor="middle" font-size="14" font-weight="bold" fill="#E67A06">+</text>
+            <!-- Quantization Grid -->
+            <g transform="translate(164, 24)">
+              <rect x="0" y="0" width="44" height="44" rx="4" fill="#FEF2F2" stroke="#FECACA"/>
+              <text x="22" y="18" text-anchor="middle" font-size="9" font-weight="bold" fill="#E67A06">FP32</text>
+              <path d="M22 22 L22 29" stroke="#E67A06" stroke-width="1.2"/>
+              <text x="22" y="38" text-anchor="middle" font-size="10" font-weight="bold" fill="#A64B00">INT8</text>
+              <text x="22" y="64" text-anchor="middle" font-size="9" fill="#6B7280">양자화</text>
+            </g>
+            <!-- Result -->
+            <g transform="translate(222, 24)">
+              <rect x="0" y="6" width="48" height="32" rx="6" fill="#E67A06"/>
+              <text x="24" y="21" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">1/16</text>
+              <text x="24" y="32" text-anchor="middle" font-size="8" fill="#FEE2E2">FLOPs</text>
+            </g>
+          </svg></figure></div>
+    <div class="paper" data-kind="undergrad award"><div class="d">2021.11</div><div><h3>플랜트 배관계 미세누출 지능형 감지를 위한 딥러닝 모델 구현</h3><p>한국정보기술학회 · 정확도 96.71% · 라즈베리파이 0.13초</p></div><span class="medal s">동상</span><figure><svg viewBox="0 0 260 36" class="w-full h-auto">
+            <path d="M0 18 L18 18 L24 12 L30 24 L36 16 L42 20 L54 18 L66 14 L72 22 L80 18 L92 18 L98 4 L104 32 L110 8 L116 28 L122 14 L128 20 L140 18 L160 15 L168 21 L176 18 L196 18 L204 13 L210 23 L218 18 L260 18" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect x="92" y="1" width="32" height="34" rx="4" fill="#E67A06" fill-opacity="0.12" stroke="#E67A06" stroke-dasharray="2,2"/>
+          </svg><div class="sizes">기존 모델　39.7 MB<hr>TFLite　13.2 MB<hr style="width:33.25%;background:var(--or)"></div></figure></div>
+    <div class="paper" data-kind="undergrad award"><div class="d">2021.06</div><div><h3>중요 특징 추출과 합성곱 신경망을 이용한 암 진단 모델 연구</h3><p>한국정보기술학회 · 상위 10개 특징 + CNN, 정확도 96.2%</p></div><span class="medal">금상</span><figure><svg viewBox="0 0 260 88" class="w-full h-auto">
+            <!-- Decision Tree -->
+            <g transform="translate(8, 12)">
+              <circle cx="24" cy="8" r="5" fill="#4B5563"/>
+              <line x1="24" y1="13" x2="10" y2="30" stroke="#9CA3AF" stroke-width="1.2"/>
+              <line x1="24" y1="13" x2="38" y2="30" stroke="#9CA3AF" stroke-width="1.2"/>
+              <circle cx="10" cy="30" r="4" fill="#9CA3AF"/>
+              <circle cx="38" cy="30" r="4" fill="#E67A06"/>
+              <line x1="38" y1="34" x2="26" y2="50" stroke="#E67A06" stroke-width="1.2"/>
+              <line x1="38" y1="34" x2="48" y2="50" stroke="#9CA3AF" stroke-width="1.2"/>
+              <circle cx="26" cy="50" r="4" fill="#E67A06"/>
+              <circle cx="48" cy="50" r="4" fill="#D1D5DB"/>
+              <text x="26" y="70" text-anchor="middle" font-size="9" fill="#6B7280">의사결정나무</text>
+            </g>
+            <!-- Arrow -->
+            <path d="M68 42 L84 42 M80 38 L84 42 L80 46" stroke="#9CA3AF" stroke-width="1.5" fill="none"/>
+            <!-- Top 10 features -->
+            <g transform="translate(94, 16)">
+              <rect x="0" y="0" width="46" height="44" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+              <rect x="6" y="7" width="34" height="4" rx="2" fill="#E67A06"/>
+              <rect x="6" y="15" width="28" height="4" rx="2" fill="#E67A06" fill-opacity="0.8"/>
+              <rect x="6" y="23" width="22" height="4" rx="2" fill="#E67A06" fill-opacity="0.6"/>
+              <rect x="6" y="31" width="16" height="4" rx="2" fill="#9CA3AF"/>
+              <text x="23" y="66" text-anchor="middle" font-size="9" fill="#6B7280">상위 10개</text>
+            </g>
+            <!-- Arrow -->
+            <path d="M150 42 L166 42 M162 38 L166 42 L162 46" stroke="#9CA3AF" stroke-width="1.5" fill="none"/>
+            <!-- CNN Layers -->
+            <g transform="translate(176, 16)">
+              <rect x="0" y="6" width="14" height="32" rx="2" fill="#4B5563"/>
+              <rect x="19" y="11" width="12" height="22" rx="2" fill="#6B7280"/>
+              <rect x="36" y="15" width="10" height="14" rx="2" fill="#E67A06"/>
+              <rect x="52" y="12" width="22" height="20" rx="4" fill="#FEF2F2" stroke="#FECACA"/>
+              <text x="63" y="25" text-anchor="middle" font-size="8" font-weight="bold" fill="#E67A06">진단</text>
+              <text x="36" y="66" text-anchor="middle" font-size="9" fill="#6B7280">CNN 분류</text>
+            </g>
+          </svg></figure></div>
+    <div class="paper" data-kind="undergrad"><div class="d">2020.10</div><div><h3>원전 기기 이상 감지를 위한 딥러닝 기반 LED 배열 데이터 복원 기법</h3><p>한국정보기술학회 · 기울어진 영상 보정 후 ResNet으로 LED 144개 상태 복원</p></div><span class="medal n">학사</span><figure><svg viewBox="0 0 260 88" class="w-full h-auto">
+            <!-- Skewed panel -->
+            <g transform="translate(14, 14)">
+              <polygon points="10,4 58,12 52,50 0,44" fill="#1F2937" stroke="#9CA3AF" stroke-width="1"/>
+              <circle cx="10" cy="4" r="3" fill="#E67A06"/>
+              <circle cx="58" cy="12" r="3" fill="#E67A06"/>
+              <circle cx="52" cy="50" r="3" fill="#E67A06"/>
+              <circle cx="0" cy="44" r="3" fill="#E67A06"/>
+              <circle cx="20" cy="18" r="2" fill="#22C55E"/>
+              <circle cx="34" cy="20" r="2" fill="#4B5563"/>
+              <circle cx="44" cy="23" r="2" fill="#22C55E"/>
+              <circle cx="18" cy="32" r="2" fill="#4B5563"/>
+              <circle cx="32" cy="34" r="2" fill="#EF4444"/>
+              <text x="29" y="68" text-anchor="middle" font-size="9" fill="#6B7280">왜곡 영상 (4점)</text>
+            </g>
+            <!-- Arrow -->
+            <path d="M90 42 L114 42 M110 38 L114 42 L110 46" stroke="#E67A06" stroke-width="1.5" fill="none"/>
+            <text x="102" y="34" text-anchor="middle" font-size="8" font-weight="bold" fill="#E67A06">보정</text>
+            <!-- Straightened 12x12 style grid (simplified 6x4 representation) -->
+            <g transform="translate(130, 14)">
+              <rect x="0" y="2" width="112" height="50" rx="4" fill="#111827"/>
+              <!-- Row 1 -->
+              <circle cx="14" cy="12" r="3" fill="#22C55E"/><circle cx="30" cy="12" r="3" fill="#374151"/><circle cx="46" cy="12" r="3" fill="#22C55E"/><circle cx="62" cy="12" r="3" fill="#22C55E"/><circle cx="78" cy="12" r="3" fill="#374151"/><circle cx="94" cy="12" r="3" fill="#22C55E"/>
+              <!-- Row 2 -->
+              <circle cx="14" cy="27" r="3" fill="#374151"/><circle cx="30" cy="27" r="3" fill="#EF4444"/><circle cx="46" cy="27" r="3" fill="#22C55E"/><circle cx="62" cy="27" r="3" fill="#374151"/><circle cx="78" cy="27" r="3" fill="#22C55E"/><circle cx="94" cy="27" r="3" fill="#374151"/>
+              <!-- Row 3 -->
+              <circle cx="14" cy="42" r="3" fill="#22C55E"/><circle cx="30" cy="42" r="3" fill="#22C55E"/><circle cx="46" cy="42" r="3" fill="#374151"/><circle cx="62" cy="42" r="3" fill="#22C55E"/><circle cx="78" cy="42" r="3" fill="#EF4444"/><circle cx="94" cy="42" r="3" fill="#22C55E"/>
+              <text x="56" y="68" text-anchor="middle" font-size="9" fill="#6B7280">ON/OFF 복원 (144개)</text>
+            </g>
+          </svg></figure></div>
+  </div>
+</div></section>
+
+<section id="talent" class="alt"><div class="wrap">
+  <div class="tal">
+    <div class="tal-l rv"><div class="sh" style="margin:0"><div class="k">TALENT</div></div><h2>BNF 인재상과<br>나의 경험</h2></div>
+    <div class="rv">
+      <div class="tal-row"><b>성취인</b><p>소음에 묻힌 누출 신호를 끝까지 찾아 <em>정확도 96.71%</em>, 현장 장비 <em>0.13초</em> 판별까지 완성</p></div>
+      <div class="tal-row"><b>협력인</b><p>역할을 정하기 전에 팀원의 강점을 먼저 묻고, <em>팀 프로젝트 3회 팀장·총괄</em>로 끝까지 완성해 제출</p></div>
+      <div class="tal-row"><b>창조인</b><p>CNN 특징 추출기 위에 LSTM을 쌓는 <em>두 단계 모델</em>, 양자화와 프루닝을 <em>함께</em> 쓰는 경량화</p></div>
+      <div class="tal-row"><b>전문인</b><p>의료·원전·플랜트 데이터와 하드웨어 가속까지, <em>제1저자 발표 4건</em>으로 쌓은 전문성. 정보처리기사·빅데이터분석기사 준비 중</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="more"><div class="wrap">
+  <div class="sh rv"><div class="k">MORE</div><h2>그 밖의 프로젝트와 경력</h2></div>
+  <div class="two rv">
+    <div class="mini"><div class="m">2026.12 · 팀 5명 · 총괄</div><h3>심장질환 데이터 검증 파이프라인</h3><p>UCI Cleveland 303명 데이터에서 '?'로 숨은 결측을 찾고, 로딩부터 타입 확인까지 검증 파이프라인과 CLI를 만들었습니다. pytest 71개, GitHub Actions.</p></div>
+    <div class="mini"><div class="m">2026.11 · 팀 4명 · 팀장·통합·발표</div><h3>학교별 성적관리 홈페이지 (3-tier)</h3><p>관리자·교사·학생 권한이 다른 웹 서비스. 계산은 Python, 저장은 프로시저, 등수는 뷰, 이력은 트리거로 나눴습니다. Flask · MySQL 8.0 · GCP.</p></div>
+  </div>
+  <ul class="tl rv" style="margin-top:40px">
+    <li><span class="d">2026.10 – 2027.04 예정</span><div><b>건양대학교병원 바이오메디컬 인공지능 과정</b><p>GCP 서버·MySQL 구축 및 운영, 의료 데이터 DB·전처리, 팀 프로젝트 3회 팀장·총괄</p></div></li>
+    <li><span class="d">2022.02 – 2023.06</span><div><b>서울과학기술대학교 석·박사 통합과정 (중퇴)</b><p>AI 반도체(Verilog), 양자화·프루닝 경량화, 라즈베리파이·FPGA 가속 연구</p></div></li>
+    <li><span class="d">2021.06 – 2021.08</span><div><b>ETRI 인턴 · KSB인공지능응용연구실</b><p>차량 번호판 데이터 라벨링, YOLO 객체 탐지 모델 분석</p></div></li>
+    <li><span class="d">2019.06 – 2020.02</span><div><b>해부학교실 학부연구생</b><p>유전자 발현 기반 계층적 군집화 연구, 연구실 서버 관리</p></div></li>
+    <li><span class="d">2018.02 – 2022.02</span><div><b>대구가톨릭대학교 인공지능빅데이터공학과 졸업</b><p>전공 4.09 / 4.5</p></div></li>
+  </ul>
+  <div class="skills rv">
+    <div class="sk"><h4><span>■</span>신호·이상 탐지 모델링</h4><div class="tags" style="margin-top:0"><span>TensorFlow</span><span>1D CNN</span><span>LSTM</span><span>ResNet</span><span>전이학습</span><span>scikit-learn</span><span>LightGBM</span></div></div>
+    <div class="sk"><h4><span>■</span>경량화·엣지 배포</h4><div class="tags" style="margin-top:0"><span>TFLite</span><span>양자화</span><span>프루닝</span><span>Raspberry Pi</span><span>FPGA</span><span>Verilog</span></div></div>
+    <div class="sk"><h4><span>■</span>서버·데이터 인프라</h4><div class="tags" style="margin-top:0"><span>GCP VM</span><span>Linux</span><span>MySQL 8.0</span><span>RStudio Server</span><span>DuckDB</span><span>SQLite</span></div></div>
+    <div class="sk"><h4><span>■</span>분석·품질·협업</h4><div class="tags" style="margin-top:0"><span>Python</span><span>pandas</span><span>R</span><span>SQL</span><span>pytest</span><span>GitHub Actions</span><span>Flask</span></div></div>
+  </div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <div class="eyebrow">CONTACT</div>
+  <h2 style="margin-top:10px"><em>비앤에프테크놀로지</em>에서 설비의 작은 이상을<br>더 일찍 발견하는 모델을 만들고 싶습니다</h2>
+  <div class="ct"><a href="mailto:wotns3045@gmail.com">wotns3045@gmail.com</a><a href="https://github.com/Jaesoon546" target="_blank" rel="noopener">GitHub · Jaesoon546</a><a href="https://jaesoon546.github.io/Python_MLDL/" target="_blank" rel="noopener">Python 학습노트</a><a href="https://jaesoon546.github.io/R/" target="_blank" rel="noopener">R 학습노트</a></div>
+  <div class="copy">© 박재순 · 대전 · AI & System Engineer Portfolio</div>
+</div></footer>
+
+<script>
+const m=document.querySelector('#menu'),list=document.querySelector('nav ul');
+function menuOpen(on){list.classList.toggle('open',on);m.setAttribute('aria-expanded',on);m.textContent=on?'×':'☰'}
+m.onclick=()=>menuOpen(!list.classList.contains('open'));list.onclick=()=>menuOpen(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menuOpen(false)});
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.filters button').forEach(t=>t.setAttribute('aria-pressed',t===b));
+document.querySelectorAll('.paper').forEach(p=>p.hidden=b.dataset.cat!='all'&&!p.dataset.kind.split(' ').includes(b.dataset.cat))
+});
+const c=document.querySelector('canvas').getContext('2d');c.scale(2,2);
+const {sin,cos,exp,abs}=Math;
+function line(points,color,w=1){c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.strokeStyle=color;c.lineWidth=w;c.stroke()}
+for(let i=0;i<18;i++)line([[40+i*38,60],[40+i*38,443]],'#a6b8ca14');
+for(let i=0;i<11;i++)line([[40,60+i*38],[686,60+i*38]],'#a6b8ca14');
+for(let x of [40,686])for(let y of [60,440]){line([[x-5,y],[x+5,y]],'#85909b');line([[x,y-5],[x,y+5]],'#85909b')}
+let glow=c.createRadialGradient(380,224,0,380,224,162);glow.addColorStop(0,'#ff74002b');glow.addColorStop(1,'#ff740000');c.fillStyle=glow;c.fillRect(0,0,720,500);
+let peak=[0,500];
+for(let j=0;j<66;j++){
+let pts=[],d=j-32;
+for(let i=0;i<=560;i++){
+let x=143+i-j*1.9,u=i-291;
+let noise=(sin(i*.09+j*.14)+.62*sin(i*.16-j*.23)+.42*sin(i*.32+j*.26)+.21*cos(i*.82+j*.3)+.12*sin(i*2.8+j))*(7+5*sin(i*.04+j*.06));
+let h=exp(-d*d/270)*(177*exp(-u*u/470)+66*exp(-((u+50)**2)/200)+46*exp(-((u-61)**2)/350))*(.89+.1*sin(u*.46+j*.21)+.055*sin(i*1.33+j));
+let y=202+j*3.1+i*.037-noise-h-14*sin(i*.033+j*.05);
+if(y<peak[1])peak=[x,y];pts.push([x,y])
+}
+let grad=c.createLinearGradient(pts[0][0],0,pts[560][0],0);
+for(let [a,col] of [[0,'#adc6d000'],[.18,'#98b1c2aa'],[.34,'#b1c6d6bb'],[.43,'#ff7200'],[.52,'#ffb450'],[.61,'#ff6a00'],[.71,'#95acbbab'],[.84,'#859eaba0'],[1,'#a2bac800']])grad.addColorStop(a,col);
+c.beginPath();pts.forEach(([x,y])=>c.lineTo(x,y));c.lineTo(pts[560][0],480);c.lineTo(pts[0][0],480);c.fillStyle='#10171d50';c.fill();line(pts,grad,1.25)
+}
+let [px,py]=peak;
+line([peak,[px+45,py-45],[px+161,py-45]],'#ff9b38');
+c.fillStyle='#ffab52';c.beginPath();c.arc(px,py,4,0,7);c.fill();c.beginPath();c.arc(px,py,10,0,7);c.stroke();
+c.font='bold 14px monospace';c.fillText('LEAK SIGNAL',px+48,py-55);
+c.fillStyle='#aab7c2';c.font='13px monospace';c.fillText('FIG. 01    /    PIPE ACOUSTICS',56,88);c.fillText('예시 파형',594,468)
+</script></body></html>
