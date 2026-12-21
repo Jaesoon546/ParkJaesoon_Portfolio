@@ -7,6 +7,7 @@
 | 프로젝트 | 저장소 |
 |---|---|
 | 5차 팀 — 전국 4대 질환 진료건수 시계열 예측 (Python · SARIMAX · VAR) | [project_Python_timeserise](https://github.com/Jaesoon546/project_Python_timeserise) |
+| 4차 팀 — 영국 월별 호흡기 질환 사망자 예측 (Python · MA) | [project_Python_Domain_2](https://github.com/Jaesoon546/project_Python_Domain_2) |
 | 2차 팀 — 당뇨병 통합 분석 (R · MySQL) | [project-R_DB](https://github.com/Jaesoon546/project-R_DB) |
 | 3-1차 팀 — 심장질환 데이터 검증 (Python · DuckDB) | [project_Python_Domain](https://github.com/Jaesoon546/project_Python_Domain) |
 | 1차 팀 — 학교별 성적관리 홈페이지 (Flask · MySQL) | [project-3tier](https://github.com/Jaesoon546/project-3tier) |
