@@ -225,7 +225,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 
 <section class="band" id="projects"><div class="wrap">
 <h2>프로젝트</h2>
-<p>주요 프로젝트 5개와 대외활동 · 수업 과제로 나눴습니다. 분류를 누르면 해당 프로젝트만 볼 수 있습니다.</p>
+<p>주요 프로젝트 6개와 대외활동 · 수업 과제로 나눴습니다. 분류를 누르면 해당 프로젝트만 볼 수 있습니다.</p>
 <div class="filters" role="group" aria-label="분류로 거르기">
 <button class="btn" type="button" data-f="all" aria-pressed="true">전체</button>
 <button class="btn" type="button" data-f="lead" aria-pressed="false">팀장</button>
@@ -260,6 +260,21 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <li>합성 데이터로 도는 테스트 145개, push마다 두 Python 환경에서 CI 실행</li>
 </ul></details>
 <div class="foot"><a href="https://github.com/Jaesoon546/project_Python_timeserise">저장소 →</a></div>
+</article>
+
+<article class="card feat" data-t="lead python ml">
+<p class="kicker">직업훈련 4차 팀 프로젝트</p>
+<h3>영국 월별 호흡기 질환 사망자 예측</h3>
+<p class="meta"><span>2026.12</span><span class="who">팀장 · 총괄 · 테스트</span></p>
+<ul class="tags"><li>Python</li><li>pandas</li><li>statsmodels</li><li>MA · 계절 차분</li><li>unittest</li><li>Colab</li></ul>
+<p>영국 기관지염 · 폐기종 · 천식 사망자(1974 – 1979, 72개월)의 연도 · 계절 패턴과 정상성을 분석하고, 확장 창 검증으로 고른 모형으로 1979년 12개월을 한 번에 예측했습니다.</p>
+<div class="role">입력 · 분석 · 모형 · 시각화를 모듈로 나눠 팀원별 과제를 맡기고 취합. 원본 R 자료를 SHA-256으로 대조하는 검증, 독립 테스트, Colab 한 번 실행으로 결과 · 보고서가 나오도록 구성</div>
+<ul class="pts">
+<li>사망자 148,077명 중 남성 72.7%, 1974 → 1979년 12.3% 감소, 최고치는 1976년 2월 3,891명</li>
+<li>계절 차분 후 MA(3): 1979년 RMSE 251.9명으로 전년 동월 기준(265.9명)보다 5.3% 낮음</li>
+<li>한계: 12시차 잔차 자기상관이 남고(p = 0.014) 평가 연도가 한 해뿐</li>
+</ul>
+<div class="foot"><a href="https://github.com/Jaesoon546/project_Python_Domain_2">저장소 →</a></div>
 </article>
 
 <article class="card feat" data-t="lead r sql ml">
@@ -405,7 +420,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <li class="c"><p class="when">2026.10 – 2027.04</p>
 <h3>바이오메디컬 인공지능 과정</h3>
 <p>건양대학교병원 (대전바이오융합) 직업훈련</p>
-<p class="note">GCP 서버 · MySQL 구축 · 운영, 의료 데이터 DB · 전처리 담당. 팀 프로젝트 4회 팀장 · 총괄</p></li>
+<p class="note">GCP 서버 · MySQL 구축 · 운영, 의료 데이터 DB · 전처리 담당. 팀 프로젝트 5회 팀장 · 총괄</p></li>
 <li><p class="when">2021.06 – 2021.08</p>
 <h3>ETRI 인턴</h3>
 <p>KSB융합연구단 KSB인공지능응용연구실</p>
@@ -469,6 +484,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <div class="step team"><span class="when">11/29 – 12/07</span><b>2차 팀 프로젝트</b><p>팀 전용 GCP 서버 위에서 당뇨 데이터 25만 건 전처리 · 적재 · 통계 · 모델링</p><span class="out"><a href="https://github.com/Jaesoon546/project-R_DB">project-R_DB →</a></span></div>
 <div class="step"><span class="when">12/08 – 진행 중</span><b>Python 머신러닝 · 딥러닝</b><p>NumPy, 선형대수, Matplotlib, pandas, 데이터 정제와 전처리 · 데이터 누수</p><span class="out"><a href="https://jaesoon546.github.io/Python_MLDL/">Python 학습노트 →</a></span></div>
 <div class="step team"><span class="when">12/10</span><b>3-1차 팀 프로젝트</b><p>심장질환 임상 변수 검증 파이프라인, pytest · CI</p><span class="out"><a href="https://github.com/Jaesoon546/project_Python_Domain">project_Python_Domain →</a></span></div>
+<div class="step team"><span class="when">12/15</span><b>4차 팀 프로젝트</b><p>영국 월별 호흡기 질환 사망자 계절성 분석과 MA 예측</p><span class="out"><a href="https://github.com/Jaesoon546/project_Python_Domain_2">project_Python_Domain_2 →</a></span></div>
 <div class="step team"><span class="when">12/17 – 12/21</span><b>5차 팀 프로젝트</b><p>전국 4대 질환 월별 진료건수 SARIMAX · VAR 계열 비교, 24개월 예측</p><span class="out"><a href="https://github.com/Jaesoon546/project_Python_timeserise">project_Python_timeserise →</a></span></div>
 </div>
 <div class="two">
