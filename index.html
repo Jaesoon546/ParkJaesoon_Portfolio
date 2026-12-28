@@ -80,6 +80,7 @@ nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--ink)}
 .sub{font-size:var(--s);font-weight:600;color:var(--mute);font-family:var(--sans);letter-spacing:0;margin:28px 0 12px}
 .contact th{width:7em;border-bottom:1px solid var(--rule)}
 .card.feat{border-color:var(--ink)}
+.card.feat:last-child:nth-child(odd){grid-column:1/-1}
 .meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--xs);color:var(--mute);margin:0 0 .6em}
 .meta .who{color:var(--row);font-weight:600}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 .9em;padding:0;list-style:none}
@@ -225,7 +226,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 
 <section class="band" id="projects"><div class="wrap">
 <h2>프로젝트</h2>
-<p>주요 프로젝트 6개와 대외활동 · 수업 과제로 나눴습니다. 분류를 누르면 해당 프로젝트만 볼 수 있습니다.</p>
+<p>주요 프로젝트 7개와 대외활동 · 수업 과제로 나눴습니다. 분류를 누르면 해당 프로젝트만 볼 수 있습니다.</p>
 <div class="filters" role="group" aria-label="분류로 거르기">
 <button class="btn" type="button" data-f="all" aria-pressed="true">전체</button>
 <button class="btn" type="button" data-f="lead" aria-pressed="false">팀장</button>
@@ -315,6 +316,21 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <div class="foot"><a href="https://github.com/Jaesoon546/project_Python_Domain">저장소 →</a></div>
 </article>
 
+<article class="card feat" data-t="solo python web">
+<p class="kicker">개인 프로젝트</p>
+<h3>상품 페이지 → SNS 게시글 생성 · 검수 도구</h3>
+<p class="meta"><span>2026.12</span><span>데모</span><span class="who">개인</span></p>
+<ul class="tags"><li>Python</li><li>Claude API</li><li>구조화 출력(JSON 스키마)</li><li>BeautifulSoup</li><li>unittest</li></ul>
+<p>상품 페이지에서 상품명과 특징을 읽어 인스타그램 · 네이버 블로그 · 스레드용 글 초안을 만들고, 브랜드 규칙으로 검수해 사람이 확인할 검토 시트로 저장하는 명령행 프로그램입니다.</p>
+<div class="role">크롤링 → 생성 → 검수 → 1회 자동 수정 → 저장으로 단계를 나누고, 금지어 · 글자 수 · 해시태그 규칙은 설정 파일로 분리. 게시 전 마지막 승인은 사람이 하도록 구성</div>
+<ul class="pts">
+<li>금지어 · 길이 초과는 "게시 불가", 과장 표현은 "사람 확인 필요"로 구분</li>
+<li>모델이 거절하거나 응답이 중간에 끊기면 결과를 쓰지 않고 오류로 멈춤</li>
+<li>API 호출 없이 전체 흐름을 확인하는 모의 실행과 테스트 8개 (공개된 예시는 가상 상품의 모의 실행 결과)</li>
+</ul>
+<div class="foot"><a href="https://github.com/Jaesoon546/project-snsapiClaude">저장소 →</a></div>
+</article>
+
 <article class="card feat" data-t="solo python ml sql">
 <p class="kicker">개인 프로젝트</p>
 <h3>반도체 ETF 5분 방향 스위칭 봇 · 백테스트</h3>
@@ -384,6 +400,15 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <div class="foot"><span class="note">비공개 저장소</span></div>
 </article>
 
+<article class="card" data-t="python">
+<p class="kicker">Python 수업 개인과제</p>
+<h3>뉴욕시 311 민원 데이터 분석</h3>
+<p class="meta"><span>2026.12.14</span></p>
+<ul class="tags"><li>Python</li><li>pandas</li><li>seaborn</li></ul>
+<p>민원 111,069건을 불평 종류와 자치구로 나눠 분석했습니다. 52열 중 필요한 2열만 읽고 category로 바꿔 메모리를 13.4MB에서 0.3MB로 줄였고, 165가지 불평 중 상위 10개가 전체의 54.5%임을 확인했습니다.</p>
+<div class="foot"><a href="https://github.com/Jaesoon546/Python_MLDL/tree/main/assignment/services_311">코드 →</a></div>
+</article>
+
 <article class="card" data-t="r ml">
 <p class="kicker">R 수업 팀과제</p>
 <h3>호주 날씨 데이터 전처리 · 시각화</h3>
@@ -441,7 +466,8 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <h3>대구가톨릭대학교 인공지능 · 빅데이터공학과</h3>
 <p>학사 졸업 · 전체 <span class="num">3.8</span>/4.5 · 전공 <span class="num">4.09</span>/4.5</p></li>
 <li class="todo"><p class="when">준비 중</p>
-<h3>정보처리기사 · 빅데이터분석기사</h3></li>
+<h3>정보처리기사 · 빅데이터분석기사</h3>
+<p class="note">학습노트에 빅데이터분석기사 형식 문제(필기형 38문항, 실기형 14문제)와 풀이 정리</p></li>
 </ol>
 </div>
 </div>
@@ -449,11 +475,11 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 
 <section class="band" id="skills"><div class="wrap">
 <h2>기술</h2>
-<p>연구와 프로젝트에서 실제로 쓴 기술입니다.</p>
+<p>연구와 프로젝트, 수업 실습에서 실제로 쓴 기술입니다.</p>
 <div class="sk">
 <div class="panel"><h3>딥러닝 · 모델링</h3>
-<ul class="tags"><li>TensorFlow</li><li>TensorFlow Lite</li><li>CNN · ResNet</li><li>전이학습</li><li>scikit-learn</li><li>LightGBM</li><li>로지스틱 · 트리 · 랜덤포레스트</li></ul>
-<p>암 진단 CNN, 미세누출 전이학습, LED 복원 ResNet, 당뇨 예측 앙상블, 매매 신호 모델 비교</p></div>
+<ul class="tags"><li>TensorFlow</li><li>TensorFlow Lite</li><li>CNN · ResNet</li><li>전이학습</li><li>scikit-learn</li><li>LightGBM</li><li>로지스틱 · 트리 · 랜덤포레스트</li><li>XGBoost</li><li>Optuna</li></ul>
+<p>암 진단 CNN, 미세누출 전이학습, LED 복원 ResNet, 당뇨 예측 앙상블, 매매 신호 모델 비교. XGBoost · Optuna는 수업 실습</p></div>
 <div class="panel"><h3>경량화 · 하드웨어</h3>
 <ul class="tags"><li>양자화</li><li>프루닝</li><li>Verilog</li><li>FPGA</li><li>라즈베리파이</li></ul>
 <p>연산량 1/22, 모델 66.7% 경량화, 0.13초 온디바이스 추론</p></div>
@@ -461,11 +487,11 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <ul class="tags"><li>GCP VM</li><li>Linux</li><li>MySQL 8.0</li><li>RStudio Server</li><li>DuckDB</li><li>SQLite</li></ul>
 <p>팀 전용 서버 구축 · 계정 관리, 프로시저 · 뷰 · 트리거, 25만 건 적재 · 검증</p></div>
 <div class="panel"><h3>데이터 분석</h3>
-<ul class="tags"><li>Python</li><li>pandas · NumPy</li><li>R</li><li>dplyr · ggplot2</li><li>SQL</li></ul>
-<p>가설검정 · 상관 · VIF, 특징 선택, 데이터 검증, 계층적 군집화, 워크포워드 백테스트 · 부트스트랩</p></div>
-<div class="panel"><h3>웹</h3>
-<ul class="tags"><li>Flask</li><li>Jinja</li><li>HTML · JavaScript</li><li>AJAX · JSON</li><li>Bootstrap</li><li>REST API 연동</li></ul>
-<p>역할별 권한 · 해시 · CSRF를 갖춘 3tier 서비스, 증권 Open API 인증 · 주문 연동</p></div>
+<ul class="tags"><li>Python</li><li>pandas · NumPy</li><li>R</li><li>dplyr · ggplot2</li><li>SQL</li><li>statsmodels</li><li>SARIMAX · VAR</li></ul>
+<p>가설검정 · 상관 · VIF, 시계열 정상성 · 잔차 진단과 예측, 특징 선택, 데이터 검증, 계층적 군집화, 워크포워드 백테스트 · 부트스트랩</p></div>
+<div class="panel"><h3>웹 · API</h3>
+<ul class="tags"><li>Flask</li><li>Jinja</li><li>HTML · JavaScript</li><li>AJAX · JSON</li><li>Bootstrap</li><li>REST API 연동</li><li>Claude API</li><li>BeautifulSoup</li></ul>
+<p>역할별 권한 · 해시 · CSRF를 갖춘 3tier 서비스, 증권 Open API 인증 · 주문 연동, 상품 페이지 수집과 글 생성 · 검수</p></div>
 <div class="panel"><h3>협업 · 품질</h3>
 <ul class="tags"><li>Git · GitHub PR</li><li>pytest · unittest · testthat</li><li>GitHub Actions</li><li>Notion</li></ul>
 <p>뼈대 → 단계별 PR, 한 명령으로 재현, README에 근거 기록</p></div>
@@ -482,16 +508,18 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <div class="step team"><span class="when">11/23 결과발표</span><b>1차 팀 프로젝트</b><p>배운 Python · SQL · HTML · Flask를 한 서비스로 묶은 3tier 성적관리 홈페이지</p><span class="out"><a href="https://github.com/Jaesoon546/project-3tier">project-3tier →</a></span></div>
 <div class="step"><span class="when">11/23 – 12/03</span><b>R 통계 · 머신러닝</b><p>행렬, 전처리, tidyverse, 시각화, 검정 · 회귀 · PCA, 의사결정나무 · 랜덤포레스트</p><span class="out"><a href="https://jaesoon546.github.io/R/">R 학습노트 →</a></span></div>
 <div class="step team"><span class="when">11/29 – 12/07</span><b>2차 팀 프로젝트</b><p>팀 전용 GCP 서버 위에서 당뇨 데이터 25만 건 전처리 · 적재 · 통계 · 모델링</p><span class="out"><a href="https://github.com/Jaesoon546/project-R_DB">project-R_DB →</a></span></div>
-<div class="step"><span class="when">12/08 – 진행 중</span><b>Python 머신러닝 · 딥러닝</b><p>NumPy, 선형대수, Matplotlib, pandas, 데이터 정제와 전처리 · 데이터 누수</p><span class="out"><a href="https://jaesoon546.github.io/Python_MLDL/">Python 학습노트 →</a></span></div>
+<div class="step"><span class="when">12/08 – 12/14</span><b>Python 데이터 분석</b><p>NumPy, 선형대수, Matplotlib, pandas, 정제 · 전처리와 데이터 누수, 교차표 · 카이제곱 검정</p><span class="out"><a href="https://jaesoon546.github.io/Python_MLDL/">Python 학습노트 →</a></span></div>
 <div class="step team"><span class="when">12/10</span><b>3-1차 팀 프로젝트</b><p>심장질환 임상 변수 검증 파이프라인, pytest · CI</p><span class="out"><a href="https://github.com/Jaesoon546/project_Python_Domain">project_Python_Domain →</a></span></div>
 <div class="step team"><span class="when">12/15</span><b>4차 팀 프로젝트</b><p>영국 월별 호흡기 질환 사망자 계절성 분석과 MA 예측</p><span class="out"><a href="https://github.com/Jaesoon546/project_Python_Domain_2">project_Python_Domain_2 →</a></span></div>
+<div class="step"><span class="when">12/15 – 12/17</span><b>시계열 분석</b><p>ADF · KPSS 정상성, ARIMA · SARIMAX, Box-Jenkins 절차, VAR · 공적분 · VECM</p><span class="out"><a href="https://jaesoon546.github.io/Python_MLDL/">Python 학습노트 →</a></span></div>
 <div class="step team"><span class="when">12/17 – 12/21</span><b>5차 팀 프로젝트</b><p>전국 4대 질환 월별 진료건수 SARIMAX · VAR 계열 비교, 24개월 예측</p><span class="out"><a href="https://github.com/Jaesoon546/project_Python_timeserise">project_Python_timeserise →</a></span></div>
+<div class="step"><span class="when">12/22 – 진행 중</span><b>Python 머신러닝</b><p>선형 · 규제 회귀, 파이프라인과 교차검증, 의사결정나무, 하이퍼파라미터 탐색, 분류 평가, XGBoost</p><span class="out"><a href="https://jaesoon546.github.io/Python_MLDL/">Python 학습노트 →</a></span></div>
 </div>
 <div class="two">
 <div class="panel"><h3><a href="https://jaesoon546.github.io/R/">R 학습노트 →</a></h3>
 <p class="note" style="margin:0">행렬과 벡터 · 데이터 다루기 · 통계 추론, 회귀, 차원 축소 · 머신러닝 분류. 값을 직접 바꿔 보는 그림과 확인 문제</p></div>
 <div class="panel"><h3><a href="https://jaesoon546.github.io/Python_MLDL/">Python 학습노트 →</a></h3>
-<p class="note" style="margin:0">NumPy · 선형대수 · Matplotlib · pandas · 데이터 정제와 전처리. R ↔ Python 대응표</p></div>
+<p class="note" style="margin:0">NumPy부터 pandas · 시계열 · XGBoost까지 11부. 값을 직접 바꿔 보는 그림, 확인 문제 106문항, R ↔ Python 대응표</p></div>
 </div>
 </div></section>
 
