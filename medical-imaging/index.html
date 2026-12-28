@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박재순 | 의료 영상·신호 처리 알고리즘 연구원 지원 포트폴리오</title>
+<meta name="description" content="영상 보정, 신호 탐지, 성능 검증을 연구한 박재순의 의료 영상·신호 처리 알고리즘 연구원 지원 포트폴리오">
+<meta name="robots" content="noindex">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+:root{--ink:#12232e;--sub:#4a5c68;--line:#d3dce1;--paper:#fff;--tint:#eef3f5;--film:#0d1d27;--blue:#0b5f8f;--mark:#c8402b;--w:1120px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.7;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit}
+button{font:inherit;letter-spacing:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #58a6d0;outline-offset:3px}
+.wrap{max-width:calc(var(--w) + 56px);margin:0 auto;padding:0 28px}
+.num{font-variant-numeric:tabular-nums}
+
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:24px}
+nav a{text-decoration:none;font-size:15px}
+nav .me{font-weight:700;font-size:16px;white-space:nowrap}
+nav ul{display:flex;gap:26px;list-style:none;overflow-x:auto;scrollbar-width:none}
+nav ul a{color:var(--sub);white-space:nowrap;padding:6px 0;display:block}
+nav ul a:hover{color:var(--blue)}
+
+.hero{background:var(--tint);padding:64px 0 60px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:56px;align-items:center}
+h1 span{display:block}
+h1{font-size:clamp(29px,3.1vw,42px);line-height:1.28;font-weight:700;letter-spacing:-.04em}
+.lead{margin-top:20px;font-size:17px;color:var(--sub);max-width:31em}
+.who{display:flex;gap:16px;align-items:center;margin-top:30px}
+.who img{width:72px;height:90px;object-fit:cover;border-radius:4px}
+.who b{display:block;font-size:17px}
+.who span{color:var(--sub);font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{border:1px solid var(--blue);color:var(--blue);background:none;border-radius:4px;padding:10px 18px;font-size:15px;font-weight:600;text-decoration:none}
+.btn.f,.btn[aria-pressed=true]{background:var(--blue);color:#fff}
+
+.film{background:var(--film);color:#dbe6ec;border-radius:6px;padding:20px}
+.film .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.film figcaption,.film .cap{font-size:14px;color:#a9bcc7;margin-bottom:8px}
+.film canvas{display:block;width:100%;height:auto;border-radius:3px;background:#07131a}
+.stage{position:relative}
+.h{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;background:none;border:0;touch-action:none;cursor:grab}
+.h:after{content:"";position:absolute;inset:9px;border:2px solid #ff8a73;border-radius:50%;background:#0d1d2799}
+.h:active{cursor:grabbing}
+.read{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:16px}
+.read p{font-size:15px}
+.read strong{font-size:28px;font-weight:700;color:#fff;letter-spacing:-.03em;margin-right:4px}
+.seg{display:flex}
+.seg button{border:1px solid #47616f;background:none;color:#dbe6ec;padding:8px 14px;font-size:14px}
+.seg button:first-child{border-radius:4px 0 0 4px}
+.seg button:last-child{border-radius:0 4px 4px 0;border-left:0}
+.seg button[aria-pressed=true]{background:#dbe6ec;color:var(--film);border-color:#dbe6ec}
+.film .note{font-size:14px;color:#a9bcc7;margin-top:14px;line-height:1.6}
+
+section{padding:84px 0}
+section.t{background:var(--tint)}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.35;font-weight:700;letter-spacing:-.035em;max-width:24em}
+.intro{color:var(--sub);margin-top:12px;max-width:44em}
+h3{font-size:19px;line-height:1.45;font-weight:700;letter-spacing:-.025em}
+.meta{font-size:15px;color:var(--sub);margin-top:6px}
+
+.fit{width:100%;border-collapse:collapse;margin-top:34px}
+.fit th,.fit td{text-align:left;vertical-align:top;padding:18px 20px 18px 0;border-top:1px solid var(--line)}
+.fit tr:last-child>*{border-bottom:1px solid var(--line)}
+.fit th{width:31%;font-weight:600}
+.fit td:last-child{width:112px;padding-right:0;text-align:right;white-space:nowrap}
+.fit td a,.more{color:var(--blue);font-weight:600;text-underline-offset:4px}
+.fit thead th:last-child{width:112px}
+.fit thead th{font-size:14px;color:var(--sub);font-weight:500;padding:0 20px 10px 0;border:0}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:38px;align-items:start}
+.steps>div+div{margin-top:24px}
+.steps p{color:var(--sub);margin-top:4px}
+.bars{margin-top:14px}
+.bars div{display:grid;grid-template-columns:9.5em 1fr 4.6em;gap:12px;align-items:center;font-size:15px;padding:6px 0}
+.bars i{display:block;height:12px;background:#9fb2bd}
+.bars .me i{background:var(--blue)}
+.bars .me{font-weight:700}
+.bars span:last-child{text-align:right}
+.small{font-size:14px;color:var(--sub);margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:#a9bcc7;margin-top:10px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:7px}
+.range{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;font-size:15px;margin-top:16px}
+input[type=range]{width:100%;accent-color:#ff8a73;height:28px}
+.cap+canvas+.cap{margin-top:16px}
+
+.study{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 56px;padding:34px 0;border-top:1px solid var(--line)}
+.study:first-of-type{margin-top:34px}
+.study:last-of-type{border-bottom:1px solid var(--line)}
+.study .big{font-size:32px;line-height:1.2;font-weight:700;color:var(--blue);letter-spacing:-.03em;margin-top:14px}
+.study p+p,.study ul{margin-top:10px}
+.study li{margin-left:1.1em}
+.study li+li{margin-top:4px}
+.fix{border-collapse:collapse;width:100%;margin-top:16px;font-size:15px}
+.fix th,.fix td{border-top:1px solid #c4d0d6;text-align:left;padding:9px 12px 9px 0;vertical-align:top}
+.fix th{font-weight:600;color:var(--sub);border:0}
+.fix td:nth-child(3){color:var(--mark);font-weight:600}
+
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:38px}
+.trio .big{font-size:34px;font-weight:700;letter-spacing:-.035em;line-height:1.2;color:var(--blue)}
+.trio h3{margin-top:10px}
+.trio p{color:var(--sub);margin-top:6px}
+
+.list{list-style:none;margin-top:24px}
+.list li{display:grid;grid-template-columns:10.5em 1fr;gap:6px 24px;padding:18px 0;border-top:1px solid var(--line)}
+.list time{color:var(--sub);font-size:15px}
+.list p{color:var(--sub);font-size:15.5px}
+.award{color:var(--mark);font-weight:700;white-space:nowrap}
+dl.sk{display:grid;grid-template-columns:10.5em 1fr;margin-top:24px}
+dl.sk>*{padding:14px 24px 14px 0;border-top:1px solid var(--line)}
+dl.sk dt{font-weight:600}
+dl.sk dd{color:var(--sub);padding-right:0}
+h2+.list,h2+dl.sk{margin-top:26px}
+.gap{margin-top:72px}
+
+footer{background:var(--film);color:#dbe6ec;padding:76px 0 56px}
+footer h2{color:#fff}
+.ct{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:28px;font-size:17px}
+.ct a{text-underline-offset:5px;text-decoration-color:#58788a}
+footer .small{color:#a9bcc7;margin-top:44px}
+
+@media(max-width:900px){
+.hero{padding:40px 0}
+.hero .wrap,.cols,.study{grid-template-columns:minmax(0,1fr);gap:32px}
+.study{gap:14px}
+.trio{grid-template-columns:minmax(0,1fr);gap:32px}
+section{padding:58px 0}
+}
+@media(max-width:620px){
+.wrap{padding:0 20px}
+nav .wrap{height:auto;flex-direction:column;align-items:flex-start;gap:2px;padding-top:10px;padding-bottom:6px}
+nav ul{width:100%;gap:20px}
+html{scroll-padding-top:92px}
+.film{padding:14px}
+.film .pair{gap:10px}
+.fit,.fit tbody,.fit tr,.fit th,.fit td{display:block;width:auto}
+.fit thead{display:none}
+.fit tr{border-top:1px solid var(--line);padding:16px 0}
+.fit tr:last-child{border-bottom:1px solid var(--line)}
+.fit th,.fit td,.fit tr:last-child>*{border:0;padding:0}
+.fit td{margin-top:4px;color:var(--sub)}
+.fit td:last-child{text-align:left;width:auto}
+.list li,dl.sk{grid-template-columns:minmax(0,1fr)}
+dl.sk dd{border:0;padding-top:0}
+dl.sk dt{padding-bottom:2px}
+.bars div{grid-template-columns:7.6em 1fr 4.2em;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,.cta,.seg{display:none}section{padding:28px 0}.study,.list li,.film{break-inside:avoid}.film,footer{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<nav aria-label="페이지 메뉴"><div class="wrap"><a class="me" href="#top">박재순</a>
+<ul><li><a href="#fit">업무 연결</a></li><li><a href="#image">영상 처리</a></li><li><a href="#signal">신호 처리</a></li><li><a href="#verify">검증</a></li><li><a href="#deploy">장비 적용</a></li><li><a href="#career">연구·경력</a></li><li><a href="#contact">연락처</a></li></ul></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div>
+<h1><span>기울어진 영상을 바로 세우고,</span> <span>잡음 속 신호를 찾습니다</span></h1>
+<p class="lead">카메라 영상 보정과 배관 음향 신호 탐지를 제1저자로 연구했습니다. 지금은 병원 교육 과정에서 의료 데이터를 검증하고 있습니다.</p>
+<div class="who"><img src="../images/profile.jpg" alt="박재순 증명사진" width="72" height="90"><div><b>박재순</b><span>의료 영상·신호 처리 알고리즘 연구원 지원</span></div></div>
+<div class="cta"><a class="btn f" href="#fit">업무별 경험 보기</a><a class="btn" href="https://github.com/Jaesoon546" target="_blank" rel="noopener">GitHub</a></div>
+</div>
+<figure class="film" aria-label="영상 기울기 보정 시연">
+<div class="pair">
+<div><div class="cap">비스듬히 찍힌 영상</div><div class="stage" id="stage"><canvas id="src" width="300" height="300" role="img" aria-label="비스듬히 촬영된 12행 12열 LED 패널 합성 영상"></canvas></div></div>
+<div><div class="cap">바로 세운 영상</div><canvas id="dst" width="300" height="300" role="img" aria-label="네 꼭짓점 기준으로 바로 세운 LED 패널 영상"></canvas></div>
+</div>
+<div class="read"><p aria-live="off"><strong class="num" id="hit">144</strong>/ 144개 상태 일치</p>
+<div class="seg" role="group" aria-label="보정 상태"><button id="off" aria-pressed="false">보정 전</button><button id="on" aria-pressed="true">보정 후</button></div></div>
+<figcaption class="note" style="margin-bottom:0">네 꼭짓점을 직접 끌어 보세요. 2020년 연구의 전처리 원리를 합성 영상으로 다시 만든 시연입니다. 판독은 단순 밝기 비교이며, 실제 연구에서는 ResNet을 썼습니다.</figcaption>
+</figure>
+</div></header>
+
+<main>
+<section id="fit"><div class="wrap">
+<h2>담당 업무와 연결되는 경험</h2>
+<table class="fit">
+<thead><tr><th scope="col">담당 업무</th><th scope="col">해 본 일</th><th></th></tr></thead>
+<tbody>
+<tr><th scope="row">영상 처리 알고리즘 연구</th><td>비스듬히 찍힌 패널 영상을 네 꼭짓점 좌표로 바로 세우고, LED 144개의 ON/OFF 상태를 복원했습니다.</td><td><a href="#image">영상 처리</a></td></tr>
+<tr><th scope="row">신호 처리 알고리즘 연구</th><td>기계 소음이 섞인 배관 음향을 파워 스펙트럼으로 바꿔 미세누출을 정확도 96.71%로 판별했습니다.</td><td><a href="#signal">신호 처리</a></td></tr>
+<tr><th scope="row">성능 평가와 실험 검증</th><td>같은 조건에서 기존 기법과 비교하고, 기준을 통과하지 못한 모형은 채택을 보류했습니다.</td><td><a href="#verify">검증</a></td></tr>
+<tr><th scope="row">연구 결과의 소프트웨어 적용</th><td>모델을 39.7MB에서 13.2MB로 줄여 라즈베리파이에서 건당 0.13초에 추론했습니다.</td><td><a href="#deploy">장비 적용</a></td></tr>
+<tr><th scope="row">기술 문서와 연구·개발 문서</th><td>변수 정의, 단위, 검증 결과, 한계와 변경 이력을 저장소 문서로 남겼습니다.</td><td><a href="#docs">문서화</a></td></tr>
+</tbody></table>
+</div></section>
+
+<section id="image" class="t"><div class="wrap">
+<h2>촬영 각도와 주변 빛 때문에 읽히지 않던 영상을 복원했습니다</h2>
+<p class="intro">원전 기기 이상 감지를 위한 딥러닝 기반의 LED 배열 데이터 복원 기법에 관한 연구. 한국정보기술학회, 2020.10, 제1저자</p>
+<div class="cols">
+<div class="steps">
+<div><h3>문제</h3><p>카메라가 LED 패널을 정면에서 찍을 수 없었습니다. 주변 광원 잡음도 섞여 밝기 임계값만으로는 켜짐과 꺼짐을 가르기 어려웠습니다.</p></div>
+<div><h3>방법</h3><p>패널의 네 꼭짓점 좌표로 영상을 바로 세우는 전처리를 제안하고, 보정한 영상에 ResNet을 적용했습니다.</p></div>
+<div><h3>결과</h3><p>LED 144개 소자의 ON/OFF 데이터를 복원했습니다.</p></div>
+</div>
+<div class="steps">
+<div><h3>의료 영상에서도 필요한 순서</h3><p>의료 영상도 촬영 자세와 장비 조건에 따라 기하 왜곡과 밝기 불균일이 생깁니다. 모델을 키우기 전에 측정 조건에서 생긴 왜곡부터 줄이는 방식을 이 연구에서 익혔습니다.</p></div>
+<div><h3>함께 쌓은 영상 경험</h3><p>ETRI 인턴으로 차량 번호판 데이터를 라벨링하고 객체 탐지 모델을 분석했습니다. 인공지능 그랜드 챌린지 사물인지 과제에는 팀장으로 참여했습니다.</p></div>
+</div>
+</div>
+</div></section>
+
+<section id="signal"><div class="wrap">
+<h2>눈으로 구분되지 않는 누출 신호를 모델로 판별했습니다</h2>
+<p class="intro">플랜트 배관계 미세누출 지능형 감지를 위한 딥러닝 모델 구현. 한국정보기술학회, 2021.11, 제1저자, <span class="award">대학생 논문경진대회 동상</span></p>
+<div class="cols">
+<div class="steps">
+<div><h3>문제</h3><p>발전 플랜트는 기계 소음이 커서 작은 누출 신호가 묻힙니다. 파워 스펙트럼으로 바꿔도 누출과 소음이 모두 저주파 대역에 나타났습니다.</p></div>
+<div><h3>방법</h3><p>스펙트럼의 국소 패턴을 1D CNN으로 먼저 학습했습니다. 그 합성곱 층을 특징 추출기로 가져와 LSTM을 쌓았습니다. 훈련 13,400건, 시험 5,745건을 썼습니다.</p></div>
+<div><h3>같은 조건에서 비교한 정확도</h3>
+<div class="bars num"><div class="me"><span>1D CNN + LSTM</span><i style="width:67.1%"></i><span>96.71%</span></div><div><span>1D CNN</span><i style="width:65.2%"></i><span>96.52%</span></div><div><span>MLP</span><i style="width:53.4%"></i><span>95.34%</span></div></div>
+<p class="small">막대는 90~100% 구간을 확대한 것입니다. 1D CNN과의 차이는 0.19%p입니다.</p></div>
+</div>
+<figure class="film" aria-label="소음과 파워 스펙트럼 시연">
+<div class="cap">시간 파형</div><canvas id="wave" width="960" height="230" role="img" aria-label="소음에 섞인 누출 신호의 시간 파형"></canvas>
+<div class="cap">파워 스펙트럼 (저주파 대역)</div><canvas id="spec" width="960" height="400" role="img" aria-label="소음만 있을 때와 누출이 섞였을 때의 파워 스펙트럼 비교"></canvas>
+<div class="legend"><span><i style="background:#8fa9b7"></i>소음만</span><span><i style="background:#ff8a73"></i>소음 + 누출</span></div>
+<div class="range"><label for="noise">기계 소음</label><input type="range" id="noise" min="1" max="10" value="3" step="1"><output id="nv" class="num" for="noise">3배</output></div>
+<figcaption class="note" style="margin-bottom:0">소음을 키우면 두 스펙트럼이 겹쳐 눈으로 가르기 어려워집니다. 문제 상황을 설명하려고 만든 합성 신호이며, 연구에 쓴 실제 데이터가 아닙니다.</figcaption>
+</figure>
+</div>
+</div></section>
+
+<section id="verify" class="t"><div class="wrap">
+<h2>좋은 숫자보다 믿을 수 있는 숫자를 먼저 확인합니다</h2>
+<p class="intro">의료 데이터로 진행한 연구와 프로젝트에서 성능을 비교하고 검증한 방법입니다.</p>
+
+<div class="study"><div><h3>유방암 진단 모델</h3><p class="meta">2021.06, 제1저자, <span class="award">논문경진대회 금상</span></p><div class="big num">96.2%</div><p class="meta">기존 기계학습 최고 91.74%</p></div>
+<div><p>30여 개 특징을 모두 쓰지 않고, 의사결정나무의 특징 중요도로 상위 10개를 골라 합성곱 신경망에 적용했습니다. SVM, KNN 등 기존 기법과 평균 정확도를 비교했습니다.</p></div></div>
+
+<div class="study"><div><h3>심장질환 임상 데이터 검증</h3><p class="meta">2026.12, 5명, 총괄</p><div class="big num">303명, 14개 변수</div><p class="meta">자동 테스트 71개</p></div>
+<div><p>심전도, 운동부하, 조영술 변수를 의미, 단위, 값 범위 순서로 검증하는 파이프라인을 만들었습니다. 파트별 결과를 원본과 대조해 보고서 제출 전에 오류를 바로잡았습니다.</p>
+<table class="fix"><thead><tr><th scope="col">항목</th><th scope="col">처음 기재</th><th scope="col">확인 결과</th></tr></thead><tbody>
+<tr><td>ST 하강 단위</td><td>mV</td><td>mm (1mm = 0.1mV)</td></tr>
+<tr><td>ST 하강 범위</td><td>0~0.6</td><td>0~6.2</td></tr>
+<tr><td>조영술 혈관 수</td><td>연속형</td><td>순서형 (0~3개)</td></tr></tbody></table>
+<p><a class="more" href="https://github.com/Jaesoon546/project_Python_Domain" target="_blank" rel="noopener">검증 코드와 문서</a></p></div></div>
+
+<div class="study"><div><h3>당뇨병 통합 분석</h3><p class="meta">2026.11~12, 3명, 서버·DB·전처리·통합</p><div class="big num">ROC-AUC 0.833</div><p class="meta">시험 데이터 74,715명</p></div>
+<div><p>공개 당뇨 데이터 약 25만 건을 출처별로 전처리해 공용 MySQL에 적재했습니다. 로지스틱 회귀, 의사결정나무, 랜덤포레스트, 앙상블을 같은 시험 데이터로 비교했습니다.</p><p>설문 변수에 혈당 같은 검사 수치가 없어 성능이 0.83 부근에서 멈춘다는 한계도 함께 적었습니다.</p>
+<p><a class="more" href="https://github.com/Jaesoon546/project-R_DB" target="_blank" rel="noopener">분석 코드와 보고서</a></p></div></div>
+
+<div class="study"><div><h3>4대 질환 진료건수 예측</h3><p class="meta">2026.12, 5명, 팀장</p><div class="big num">오차 36~52% 감소</div><p class="meta">감기·천식·피부염, 전년 동월 반복 대비 MASE</p></div>
+<div><p>학습, 검증, 시험 구간과 평가 지표를 먼저 고정하고 시험 구간은 한 번만 평가했습니다. 정상성과 잔차 진단은 모형을 채택하는 조건으로 두었습니다.</p><p>눈병은 잔차 진단을 통과한 후보가 없어 채택을 보류하고 전년 동월 기준을 유지했습니다.</p>
+<p><a class="more" href="https://github.com/Jaesoon546/project_Python_timeserise" target="_blank" rel="noopener">실험 설계와 코드</a></p></div></div>
+</div></section>
+
+<section id="deploy"><div class="wrap">
+<h2>모델이 작은 장치에서 돌아가는 것까지 확인했습니다</h2>
+<div class="trio">
+<div><div class="big num">39.7 → 13.2MB</div><h3>모델 크기 약 66.7% 감소</h3><p>미세누출 탐지 모델을 TensorFlow Lite로 변환했습니다.</p></div>
+<div><div class="big num">0.13초</div><h3>라즈베리파이 건당 추론</h3><p>PC가 아닌 소형 보드에 올려 판별 시간을 직접 쟀습니다.</p></div>
+<div><div class="big num">약 1/22</div><h3>양자화와 프루닝 후 연산량</h3><p>프루닝만 썼을 때보다 정확도는 높이고 연산량은 줄였습니다. 대한전자공학회, 2022.06, 제1저자</p></div>
+</div>
+<div class="cols gap" id="docs">
+<div class="steps">
+<div><h3>하드웨어 이해</h3><p>대학원에서 Verilog 기반 AI 반도체 설계와 라즈베리파이·FPGA 가속을 연구했습니다. 알고리즘을 정할 때 메모리와 연산량을 함께 봅니다.</p></div>
+<div><h3>개발 환경과 데이터베이스</h3><p>GCP에 팀원별 계정, 공용 폴더, MySQL, RStudio Server를 갖춘 서버를 직접 구축했습니다. 팀원이 같은 데이터와 같은 환경에서 작업했습니다.</p></div>
+</div>
+<div class="steps">
+<div><h3>근거가 남는 문서화</h3><p>변수 정의서, 전처리 보고서, 서버 구축 문서, 변경 이력을 코드와 함께 관리했습니다. 확인하지 못한 항목은 미검증으로 표시했습니다.</p></div>
+<div><h3>AI 코딩 도구와 검증</h3><p>AI 코딩 도구를 개발에 활용하고, 결과는 단위 테스트와 원본 대조로 확인했습니다. 질환 예측 프로젝트는 코드를 올릴 때마다 두 Python 환경에서 자동 테스트를 실행합니다.</p></div>
+</div>
+</div>
+</div></section>
+
+<section id="career" class="t"><div class="wrap">
+<h2>연구 발표 4건, 모두 제1저자</h2>
+<ul class="list">
+<li><time>2022.06</time><div><h3>심층 신경망의 경량화를 위한 양자화와 프루닝 간의 호환 가능성 분석</h3><p>대한전자공학회 학술대회</p></div></li>
+<li><time>2021.11</time><div><h3>플랜트 배관계 미세누출 지능형 감지를 위한 딥러닝 모델 구현</h3><p>한국정보기술학회, <span class="award">동상</span></p></div></li>
+<li><time>2021.06</time><div><h3>중요 특징 추출과 합성곱 신경망을 이용한 암 진단 모델 연구</h3><p>한국정보기술학회, <span class="award">금상</span></p></div></li>
+<li><time>2020.10</time><div><h3>원전 기기 이상 감지를 위한 딥러닝 기반의 LED 배열 데이터 복원 기법에 관한 연구</h3><p>한국정보기술학회</p></div></li>
+</ul>
+<h2 class="gap">경력과 학력</h2>
+<ul class="list">
+<li><time>2026.10~2027.04 예정</time><div><h3>건양대학교병원 바이오메디컬 인공지능 과정</h3><p>의료 데이터 전처리와 검증, GCP·MySQL 서버 운영, 팀 프로젝트 5회 팀장·총괄</p></div></li>
+<li><time>2022.02~2023.06</time><div><h3>서울과학기술대학교 전자정보공학과 석·박사 통합과정 (중퇴)</h3><p>AI 반도체 설계, 모델 경량화, FPGA 가속 연구</p></div></li>
+<li><time>2021.06~2021.08</time><div><h3>ETRI 인턴, KSB인공지능응용연구실</h3><p>차량 번호판 데이터 라벨링, 객체 탐지 모델 분석</p></div></li>
+<li><time>2019.06~2020.02</time><div><h3>해부학교실 학부연구생</h3><p>동물 유전자 발현 패턴의 계층적 군집화 연구, 연구실 서버 관리</p></div></li>
+<li><time>2018.02~2022.02</time><div><h3>대구가톨릭대학교 인공지능·빅데이터공학과 (학사)</h3><p>전공 학점 4.09/4.5, 전체 학점 3.8/4.5</p></div></li>
+</ul>
+<h2 class="gap">사용 기술</h2>
+<dl class="sk">
+<dt>영상·신호 모델링</dt><dd>Python, TensorFlow, 1D CNN, LSTM, ResNet, 전이학습, 파워 스펙트럼 분석, 기하 보정</dd>
+<dt>평가·통계</dt><dd>R, pandas, scikit-learn, statsmodels, 가설검정, ROC-AUC, 롤링 원점 검증</dd>
+<dt>장비 적용</dt><dd>TensorFlow Lite, 양자화, 프루닝, 라즈베리파이, FPGA, Verilog</dd>
+<dt>서버·품질 관리</dt><dd>MySQL, GCP, Linux, Docker, pytest, GitHub Actions, Git</dd>
+</dl>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+<h2>측정 데이터의 한계를 이해하고, 검증된 알고리즘을 장비에 싣는 연구원이 되겠습니다</h2>
+<div class="ct"><a href="mailto:wotns3045@gmail.com">wotns3045@gmail.com</a><a href="tel:+821034055443">010-3405-5443</a><a href="https://github.com/Jaesoon546" target="_blank" rel="noopener">github.com/Jaesoon546</a></div>
+<p class="small">박재순, 대전광역시</p>
+</div></footer>
+
+<script>
+// 재현 가능한 난수 (mulberry32)
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+/* 1. 영상 보정: 네 꼭짓점으로 투영 변환을 구해 정면 영상으로 되돌린다 */
+{
+const S=300,N=12,r=rng(7);
+const srcC=document.getElementById('src'),dstC=document.getElementById('dst'),stage=document.getElementById('stage');
+const sx=srcC.getContext('2d'),dx=dstC.getContext('2d'),hit=document.getElementById('hit');
+const truth=Array.from({length:N*N},()=>r()<.5);
+const real=[[62,34],[262,78],[228,262],[26,214]];           // 좌상, 우상, 우하, 좌하
+const box=[[26,34],[262,34],[262,262],[26,262]];            // 보정 없이 잘라낸 사각형
+let pts=real.map(p=>[...p]);
+// 단위 정사각형 (u,v) → 영상 좌표 (x,y) 로 가는 3x3 투영 변환
+function homography(q){
+  const uv=[[0,0],[1,0],[1,1],[0,1]],A=[];
+  q.forEach(([x,y],i)=>{const [u,v]=uv[i];A.push([u,v,1,0,0,0,-u*x,-v*x,x],[0,0,0,u,v,1,-u*y,-v*y,y])});
+  for(let c=0;c<8;c++){
+    let p=c;for(let i=c+1;i<8;i++)if(Math.abs(A[i][c])>Math.abs(A[p][c]))p=i;
+    if(Math.abs(A[p][c])<1e-9)return null;
+    [A[c],A[p]]=[A[p],A[c]];
+    for(let i=0;i<8;i++)if(i!==c){const f=A[i][c]/A[c][c];for(let j=c;j<9;j++)A[i][j]-=f*A[c][j]}
+  }
+  return A.map((row,i)=>row[8]/row[i]).concat(1);
+}
+function invert(m){const [a,b,c,d,e,f,g,h,i]=m;return[e*i-f*h,c*h-b*i,b*f-c*e,f*g-d*i,a*i-c*g,c*d-a*f,d*h-e*g,b*g-a*h,a*e-b*d]}
+const map=(m,x,y)=>{const w=m[6]*x+m[7]*y+m[8];return[(m[0]*x+m[1]*y+m[2])/w,(m[3]*x+m[4]*y+m[5])/w]};
+// 합성 촬영 영상: LED 밝기 + 한쪽에서 들어오는 빛 + 잡음
+const img=new Float32Array(S*S),inv=invert(homography(real));
+for(let y=0;y<S;y++)for(let x=0;x<S;x++){
+  const [u,v]=map(inv,x+.5,y+.5);let k=.07;
+  if(u>-.03&&u<1.03&&v>-.03&&v<1.03){
+    k=.17;
+    if(u>=0&&u<1&&v>=0&&v<1){
+      const cx=u*N,cy=v*N,i=Math.floor(cx),j=Math.floor(cy),d=Math.hypot(cx-i-.5,cy-j-.5);
+      const on=truth[j*N+i];
+      k+=clamp((.33-d)/.1,0,1)*(on?.5:.07);
+      if(on)k+=.1*Math.exp(-d*d*9);
+    }
+  }
+  k+=.3*Math.exp(-((x-250)**2+(y-60)**2)/9000)+(r()+r()-1)*.05;
+  img[y*S+x]=k;
+}
+function paint(ctx,buf){const o=ctx.createImageData(S,S);for(let i=0;i<S*S;i++){const k=clamp(buf[i],0,1);o.data[4*i]=14+225*k;o.data[4*i+1]=28+217*k;o.data[4*i+2]=38+212*k;o.data[4*i+3]=255}ctx.putImageData(o,0,0)}
+function sample(x,y){x=clamp(x-.5,0,S-1.001);y=clamp(y-.5,0,S-1.001);const i=x|0,j=y|0,a=x-i,b=y-j,p=j*S+i;return(img[p]*(1-a)+img[p+1]*a)*(1-b)+(img[p+S]*(1-a)+img[p+S+1]*a)*b}
+const out=new Float32Array(S*S);
+const handles=pts.map((_,i)=>{const b=document.createElement('button');b.className='h';b.setAttribute('aria-label',['왼쪽 위','오른쪽 위','오른쪽 아래','왼쪽 아래'][i]+' 꼭짓점. 방향키로 이동');stage.append(b);
+  const move=(x,y)=>{stop();pts[i]=[clamp(x,4,S-4),clamp(y,4,S-4)];press(null);draw()};
+  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);e.preventDefault();b.focus({preventScroll:true})};
+  b.onpointermove=e=>{if(!b.hasPointerCapture(e.pointerId))return;const q=srcC.getBoundingClientRect();move((e.clientX-q.left)/q.width*S,(e.clientY-q.top)/q.height*S)};
+  b.onkeydown=e=>{const d={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];if(d){e.preventDefault();move(pts[i][0]+d[0],pts[i][1]+d[1])}};
+  return b});
+function draw(){
+  paint(sx,img);
+  sx.strokeStyle='#ff8a73';sx.lineWidth=1.5;sx.beginPath();pts.forEach(p=>sx.lineTo(...p));sx.closePath();sx.stroke();
+  handles.forEach((b,i)=>{b.style.left=pts[i][0]/S*100+'%';b.style.top=pts[i][1]/S*100+'%'});
+  const H=homography(pts);if(!H)return;
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const [X,Y]=map(H,(x+.5)/S,(y+.5)/S);out[y*S+x]=sample(X,Y)}
+  paint(dx,out);
+  // 칸마다 가운데 밝기와 네 모서리 밝기의 차이로 ON/OFF 판독
+  const c=S/N;let ok=0;
+  const mean=(x,y,h)=>{let s=0,n=0;for(let j=-h;j<=h;j++)for(let i=-h;i<=h;i++){s+=out[clamp(y+j|0,0,S-1)*S+clamp(x+i|0,0,S-1)];n++}return s/n};
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+    const x=i*c,y=j*c,bg=(mean(x+2,y+2,1)+mean(x+c-3,y+2,1)+mean(x+2,y+c-3,1)+mean(x+c-3,y+c-3,1))/4;
+    const good=(mean(x+c/2,y+c/2,3)-bg>.3)===truth[j*N+i];ok+=good;
+    if(!good){dx.strokeStyle='#ff8a73';dx.lineWidth=1.5;dx.strokeRect(x+1.5,y+1.5,c-3,c-3)}
+  }
+  hit.textContent=ok;
+}
+const on=document.getElementById('on'),off=document.getElementById('off');let raf=0;
+function press(b){on.setAttribute('aria-pressed',b===on);off.setAttribute('aria-pressed',b===off)}
+function stop(){cancelAnimationFrame(raf)}
+function go(to,b){
+  stop();press(b);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){pts=to.map(p=>[...p]);return draw()}
+  const from=pts.map(p=>[...p]),t0=performance.now();
+  (function f(t){const k=clamp((t-t0)/700,0,1),e=1-(1-k)**3;pts=from.map((p,i)=>[p[0]+(to[i][0]-p[0])*e,p[1]+(to[i][1]-p[1])*e]);draw();if(k<1)raf=requestAnimationFrame(f)})(t0);
+}
+on.onclick=()=>go(real,on);off.onclick=()=>go(box,off);
+draw();
+}
+
+/* 2. 신호: 같은 소음에 누출 성분을 더한 합성 신호의 파워 스펙트럼 비교 */
+{
+const L=4096,seg=512,r=rng(21),gauss=()=>Math.sqrt(-2*Math.log(r()+1e-12))*Math.cos(2*Math.PI*r());
+const hum=(()=>{let a=0,b=0;return Float64Array.from({length:L},(_,n)=>{a=.93*a+gauss()*.33;b=.6*b+gauss()*.12;return a+b+.5*Math.sin(n*.147)+.35*Math.sin(n*.295+1)})});
+const h1=hum(),h2=hum();
+let p1=0,p2=0;const leak=Float64Array.from({length:L},()=>{const y=1.62*p1-.88*p2+gauss()*.2;p2=p1;p1=y;return y});
+const W=document.getElementById('wave').getContext('2d'),P=document.getElementById('spec').getContext('2d');
+function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+  for(let s=2;s<=n;s<<=1)for(let k=0;k<s/2;k++){const c=Math.cos(-2*Math.PI*k/s),d=Math.sin(-2*Math.PI*k/s);for(let i=k;i<n;i+=s){const j=i+s/2,x=re[j]*c-im[j]*d,y=re[j]*d+im[j]*c;re[j]=re[i]-x;im[j]=im[i]-y;re[i]+=x;im[i]+=y}}}
+// 구간 평균 파워 스펙트럼 (Hann 창, 50% 겹침)
+function power(x){const o=new Float64Array(seg/2);let m=0;for(let s=0;s+seg<=L;s+=seg/2){const re=new Float64Array(seg),im=new Float64Array(seg);for(let i=0;i<seg;i++)re[i]=x[s+i]*(.5-.5*Math.cos(2*Math.PI*i/(seg-1)));fft(re,im);for(let i=0;i<seg/2;i++)o[i]+=re[i]**2+im[i]**2;m++}return o.map(v=>10*Math.log10(v/m+1e-9))}
+function line(c,ys,col,w){c.strokeStyle=col;c.lineWidth=w;c.beginPath();ys.forEach(([x,y])=>c.lineTo(x,y));c.stroke()}
+function grid(c){const {width:w,height:h}=c.canvas;c.fillStyle='#07131a';c.fillRect(0,0,w,h);c.strokeStyle='#1c323f';c.lineWidth=1;c.beginPath();for(let x=96;x<w;x+=96){c.moveTo(x+.5,0);c.lineTo(x+.5,h)}for(let y=h/4;y<h;y+=h/4){c.moveTo(0,y);c.lineTo(w,y)}c.stroke()}
+const sl=document.getElementById('noise'),nv=document.getElementById('nv');
+function draw(){
+  const g=+sl.value;nv.textContent=g+'배';
+  const quiet=h1.map(v=>v*g),mix=h2.map((v,i)=>v*g+leak[i]);
+  grid(W);const mx=Math.max(...mix.slice(0,700).map(Math.abs))*1.1;
+  line(W,Array.from(mix.slice(0,700),(v,i)=>[i/699*960,115-v/mx*110]),'#ff8a73',2);
+  grid(P);const a=power(quiet),b=power(mix),K=seg*.28|0,hi=Math.max(...a,...b)+3,lo=Math.min(...a.slice(0,K),...b.slice(0,K))-3;
+  const at=s=>Array.from(s.slice(1,K),(v,i)=>[i/(K-2)*960,(hi-v)/(hi-lo)*400]);
+  line(P,at(a),'#8fa9b7',3);line(P,at(b),'#ff8a73',3);
+}
+sl.oninput=draw;draw();
+}
+</script>
+</body>
+</html>
